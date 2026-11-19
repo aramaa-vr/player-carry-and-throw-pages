@@ -72,6 +72,12 @@ permalink: /install/
 
 <ol class="steps">
   <li><strong>Unityにギミックを配置する</strong><br>追加が完了したらVCCの <strong>Open Project</strong> からUnityを開きます。<br>Unity上部の <code>Tools → Aramaa → だこちてギミック【ワールド版】</code> を開き、目的のモードの「〜モードをワールドに配置」を選びます。<strong>配置するモードは1つだけ</strong>です。
+    <figure class="install-menu-shot">
+      <a href="{{ '/assets/img/unity-placement-menu.webp' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Unityのモード配置メニューを原寸で表示">
+        <img src="{{ '/assets/img/unity-placement-menu.webp' | relative_url }}" alt="UnityのTools → Aramaa → だこちてギミック【ワールド版】を開いた画面。だこちて・投げ合い・組体操・カスタムの配置メニューが並ぶ。" loading="lazy" decoding="async" width="974" height="142">
+      </a>
+      <figcaption>画像をクリックすると原寸で表示できます。</figcaption>
+    </figure>
   </li>
   <li><strong>「TMP Importer」が表示された場合は初期設定する</strong><br>これはエラーではありません。上段の <strong>Import TMP Essentials</strong> をクリックし、読み込みが終わったらウィンドウを閉じてください。下段の <strong>Import TMP Examples &amp; Extras</strong> は、このギミックを使うためには必要ありません。
     <figure class="install-menu-shot install-tmp-shot">
