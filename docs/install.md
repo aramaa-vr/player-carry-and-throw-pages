@@ -17,7 +17,7 @@ permalink: /install/
 
 **配布リポジトリの登録はVCC全体で1回、パッケージの追加はワールドのプロジェクトごとに必要です。** すでにリポジトリを登録している方は手順2へ、対象プロジェクトにパッケージを追加済みの方は[Unityでの配置](#unity-setup)へ進んでください。
 
-<p class="step-hint">画面の表記はVCC・ブラウザーの言語やバージョンによって異なります。画像はクリックすると拡大できます（追加済みメッセージの画像を除く）。</p>
+<p class="step-hint">画面の表記はVCC・ブラウザーの言語やバージョンによって異なります。パッケージのバージョン番号は画面例で、実際の表示は時期によって異なります。画像はクリックすると拡大できます（追加済みメッセージの画像を除く）。</p>
 
 <ol class="steps">
   <li><strong>配布リポジトリをVCCに登録する（初回のみ）</strong><br><a href="https://aramaa-vr.github.io/vpm-repos/redirect.html">VCCへ登録</a>を開き、ブラウザーで確認が出たら <strong>CreatorCompanion を開く</strong> を選びます。
@@ -104,7 +104,7 @@ permalink: /install/
 
 ### 常設UIを配置・複製する
 
-選んだモードのPrefab直下にある `DakoUI`／`GymnasticsUI`／`BattleUI` を移動して、利用者が操作しやすい場所に置きます。Desktopの利用者はこの常設UIで許可を設定します。
+選んだモードのPrefab直下にある `DakoUI`／`GymnasticsUI`／`BattleUI` を移動して、利用者が操作しやすい場所に置きます。Desktop・VRとも常設UIから許可を設定できます。DesktopはPキーを1秒間長押し、VRは右スティックを下に約1秒間長押しして本人用UIを開くこともできます。非VRのモバイル操作では常設UIを使います。詳しくは[遊び方]({{ '/play/' | relative_url }})をご覧ください。
 
 複数箇所に置く場合は、同じシステム内の上記UIルートを複製してください。`Panel` だけや、ギミックの本体Prefab全体は複製しません。元と同じシステムへの参照を保つと、どの常設UIからでも本人の同じ許可設定を変更できます。
 

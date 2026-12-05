@@ -1,6 +1,6 @@
 # だこちてギミック【ワールド版】説明サイト
 
-GitHub Pages / Jekyll（just-the-docs）で公開する説明ページです。閲覧者向けの内容は「トップ」「ワールドへの導入」「遊び方」「不具合・不明点のお問い合わせ」の4ページです。「遊び方」には各モードのUI画像3枚を掲載しています。
+GitHub Pages / Jekyll（just-the-docs）で公開する説明ページです。閲覧者向けの内容は「トップ」「ワールドへの導入」「遊び方」「不具合・不明点のお問い合わせ」の4ページです。「遊び方」には主要3モードの旧版の操作画面例を掲載しています。
 
 Discordの問い合わせ方法と報告時に添える情報・案内画像は、独立した `docs/contact.md`（`/contact/`）にまとめています。トップ上部のボタン、導入・遊び方の各ページ、ナビゲーションから移動できます。従来の導入・遊び方ページ内の `#contact` には、新しいページへのリンクを残しています。
 
@@ -14,11 +14,11 @@ Discordの問い合わせ方法と報告時に添える情報・案内画像は�
 - `docs/assets/img/vcc-repository-enabled.webp` — 配布リポジトリのチェック状態（ユーザー提供PNGを可逆WebPに変換）
 - `docs/assets/img/discord-contact.webp` — Discordの問い合わせチャンネル（ユーザー提供画像）
 - `docs/assets/img/tmp-importer.webp` — TMP Essentialsの導入
-- `docs/assets/img/mode-dako.webp` — だこちてモードの遊び方
-- `docs/assets/img/mode-gymnastics.webp` — 組体操モードの遊び方
-- `docs/assets/img/mode-battle.webp` — 投げ合いモードの遊び方
+- `docs/assets/img/mode-dako.webp` — だこちてモードの旧版の操作画面例
+- `docs/assets/img/mode-gymnastics.webp` — 組体操モードの旧版の操作画面例
+- `docs/assets/img/mode-battle.webp` — 投げ合いモードの旧版の操作画面例
 
-操作UI画像は現行PrefabをUnityで描画し、可逆圧縮のWebP形式で収録しています。VCCの導入案内とTMP Importerの案内はスクリーンショットです。画像は説明ページから拡大できます。
+3モードの操作UI画像は旧版のPrefabをUnityで描画したもので、可逆圧縮のWebP形式で収録しています。現行のPキー操作とトンネリング設定は「遊び方」の本文を参照してください。VCCの導入案内とTMP Importerの案内はスクリーンショットです。画像は説明ページから拡大できます。
 
 ## 公開方法
 
