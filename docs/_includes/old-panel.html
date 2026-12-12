@@ -1,0 +1,6 @@
+{% assign alt_text = include.mode | append: 'モードの旧版の操作画面。許可スイッチと操作案内' %}
+<details>
+  <summary>旧版の操作画面を見る</summary>
+  <p>旧版の参考画像です。現在のPキー操作やVRの視野設定は本文をご覧ください。「準備中」は初期化が終わると許可の表示に変わります。</p>
+  {% include shot.html file=include.file w=1200 h=900 alt=alt_text caption="旧版の画面例です。画像を選ぶと別タブで拡大できます。" %}
+</details>

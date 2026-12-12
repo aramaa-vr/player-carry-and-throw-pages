@@ -1,145 +1,182 @@
 ---
+layout: manual
 title: "ワールドへの導入"
-description: "VCCで追加してPrefabを配置する手順"
-nav_order: 2
+description: "VCCでの登録・パッケージ追加、Unityでのモード選択と配置、常設UI、動作確認、既存ワールドの更新方法。"
+lead: "VCCでワールドのプロジェクトに本体を追加し、Unityでモードを1つ選んで配置します。"
+nav_order: 3
 permalink: /install/
+icon: box
+copy: true
+toc:
+  - [prepare, はじめに]
+  - [vcc, 1. VCCに配布元を登録]
+  - [vcc-package, 2. プロジェクトに追加]
+  - [unity-setup, 3. Unityで配置]
+  - [ui-setup, 4. 常設パネルの配置]
+  - [check, 5. 公開前の確認]
+  - [custom, カスタムモード]
+  - [package-update, 更新・削除]
 ---
 
-# ワールドへの導入
+<h2 id="prepare">どこから始める？</h2>
 
-ご利用前に[利用規約（ライセンス）](https://github.com/aramaa-vr/player-carry-and-throw/blob/master/LICENSE.md)をご確認ください。
+<nav class="start-links" aria-label="現在の状況から手順を選ぶ">
+  <a href="#vcc">初めて導入する<span>1. 配布元を登録 {% include icon.html name="right" %}</span></a>
+  <a href="#vcc-package">VCCに配布元を登録済み<span>2. 本体を追加 {% include icon.html name="right" %}</span></a>
+  <a href="#unity-setup">本体をプロジェクトに追加済み<span>3. Unityで配置 {% include icon.html name="right" %}</span></a>
+  <a href="#package-update">旧版から更新したい<span>更新の手順 {% include icon.html name="right" %}</span></a>
+</nav>
 
-ワールド制作者向けの手順です。**VCCでパッケージを追加し、Unityで主要3モードのうち1つを配置する**のが基本です。遊ぶ人のアバターへの導入は必要ありません。
+[利用規約（ライセンス）]({{ site.license_url }})を確認し、**追加・更新前にプロジェクトをバックアップ**してください。すでにシーンに本体がある場合は、重ねて配置しないでください。
 
-追加・更新前にプロジェクトをバックアップしてください。Unity 2022.3のVRChat Worldsプロジェクトを使用します。必要なパッケージはWorlds SDK（3.10.5以上・4.0.0未満）、TextMesh Pro 3.0.6、uGUI 1.0.0です。
+**Unity 2022.3のVRChat Worldsプロジェクト**を使用します。必要なパッケージはWorlds SDK 3.10.5以上・4.0.0未満、TextMesh Pro 3.0.6、uGUI 1.0.0です。
 
-## VCCでパッケージを追加する
+<p class="hint">この説明は {{ site.manual_version }} 向けです。画像内の版番号は撮影時の例です。手順の画像を選ぶと別タブで拡大できます。</p>
 
-**配布リポジトリの登録はVCC全体で1回、パッケージの追加はワールドのプロジェクトごとに必要です。** すでにリポジトリを登録している方は手順2へ、対象プロジェクトにパッケージを追加済みの方は[Unityでの配置](#unity-setup)へ進んでください。
+<h2 id="vcc"><span class="step">1</span><span id="vccでパッケージを追加する">VCCに配布元を登録する</span></h2>
 
-<p class="step-hint">画面の表記はVCC・ブラウザーの言語やバージョンによって異なります。パッケージのバージョン番号は画面例で、実際の表示は時期によって異なります。画像はクリックすると拡大できます（追加済みメッセージの画像を除く）。</p>
+VRChat Creator Companion（VCC）に、パッケージの配布元を登録します。**登録は初回だけ**です。
 
-<ol class="steps">
-  <li><strong>配布リポジトリをVCCに登録する（初回のみ）</strong><br><a href="https://aramaa-vr.github.io/vpm-repos/redirect.html">VCCへ登録</a>を開き、ブラウザーで確認が出たら <strong>CreatorCompanion を開く</strong> を選びます。
-    <figure class="install-menu-shot install-vcc-shot">
-      <a href="{{ '/assets/img/vcc-add-repo.webp' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="ブラウザーからVCCを開く確認画面を拡大表示">
-        <img src="{{ '/assets/img/vcc-add-repo.webp' | relative_url }}" alt="ブラウザーの確認画面。CreatorCompanion を開くボタンからVCCを起動する。" loading="lazy" decoding="async" width="1094" height="330">
-      </a>
-      <figcaption>「CreatorCompanion を開く」を選ぶと、VCCに移動します。</figcaption>
-    </figure>
-    <p>VCCの <strong>Add Repository</strong> で、配布元が <strong>あらまあ素敵なショップ</strong>、URLが <code>https://aramaa-vr.github.io/vpm-repos/vpm.json</code> であることを確認します。注意事項を読んで、<strong>I Understand, Add Repository</strong> を押してください。</p>
-    <figure class="install-menu-shot install-vcc-shot">
-      <a href="{{ '/assets/img/vcc-add-repository-confirm.webp' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="VCCのリポジトリ登録確認画面を拡大表示">
-        <img src="{{ '/assets/img/vcc-add-repository-confirm.webp' | relative_url }}" alt="VCCのAdd Repository画面。あらまあ素敵なショップのURLと、Included Packagesにだこちてギミック【ワールド版】があることを確認し、I Understand, Add Repositoryを押す。" loading="lazy" decoding="async" width="1177" height="601">
-      </a>
-      <figcaption>ここでは配布元を登録します。ワールドのプロジェクトへの追加は手順3で行います。</figcaption>
-    </figure>
-    <details class="install-repo-status">
-      <summary>「You have already added this repository.」と表示された場合</summary>
-      <p><strong>配布リポジトリは登録済みです。</strong> 再登録は不要なので、入力欄の <strong>Cancel</strong> で閉じ、手順2へ進んでください。このメッセージだけでは、対象プロジェクトにパッケージが入っているかは分かりません。</p>
-      <figure class="install-menu-shot">
-        <div class="install-repo-status-window">
-          <img src="{{ '/assets/img/vcc-settings-repo-added-q75.webp' | relative_url }}" alt="VCCのリポジトリ登録欄に、You have already added this repository. You can't add it again. と表示されている。" loading="lazy" decoding="async" width="969" height="603">
-        </div>
-        <figcaption>「このリポジトリは追加済みで、再追加できません」という意味です。登録済みの配布元を削除し直す必要はありません。</figcaption>
-      </figure>
-    </details>
-    <p class="step-hint">VCCが開かない場合は、VCCの <strong>Settings → Packages → Add Repository</strong> に上記URLを貼り付け、<strong>Add</strong> を押して登録できます。</p>
-  </li>
-  <li><strong>配布リポジトリにチェックが入っていることを確認する</strong><br>VCCの <strong>Settings → Packages → Installed Repositories</strong> で、<strong>あらまあ素敵なショップ</strong> にチェックを入れます。登録済みでも、チェックが外れているとパッケージの一覧に表示されません。
-    <figure class="install-menu-shot install-vcc-shot">
-      <a href="{{ '/assets/img/vcc-repository-enabled.webp' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="VCCの配布リポジトリのチェック状態を拡大表示">
-        <img src="{{ '/assets/img/vcc-repository-enabled.webp' | relative_url }}" alt="VCCのInstalled Repositories一覧。あらまあ素敵なショップの左側にチェックが入っている。" loading="lazy" decoding="async" width="1174" height="602">
-      </a>
-      <figcaption>「あらまあ素敵なショップ」の左側にチェックがあれば、配布元の準備は完了です。</figcaption>
-    </figure>
-  </li>
-  <li><strong>ワールドのプロジェクトを選び、パッケージを追加する</strong><br>VCCの <strong>Projects</strong> に戻り、導入するワールドの <strong>Manage Project</strong> を開きます。<strong>Manage Packages</strong> の検索欄に <strong>「だこちてギミック【ワールド版】」</strong> と入力し、同名のパッケージを探してください。<strong>Installed Version</strong> が <strong>Not Installed</strong> の場合は、<strong>右端の「＋」ボタン</strong>を押して追加します。追加確認が表示されたら、内容を確認して進めてください。
-    <figure class="install-menu-shot install-vcc-shot">
-      <a href="{{ '/assets/img/vcc-manage-packages.webp' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="VCCの検索と追加ボタンの画像を拡大表示">
-        <img src="{{ '/assets/img/vcc-manage-packages.webp' | relative_url }}" alt="VCCのManage Packages画面。だこちてギミック【ワールド版】のInstalled VersionはNot Installedと表示され、右端に追加用の＋ボタンがある。" loading="lazy" decoding="async" width="1146" height="263">
-      </a>
-      <figcaption>「Not Installed」は、このプロジェクトには未導入という意味です。右端の「＋」から追加します。画像はクリックすると拡大できます。</figcaption>
-    </figure>
-    <p><strong>すでにインストール済みの場合：</strong> <strong>Installed Version</strong> にバージョン番号が表示されていれば、そのプロジェクトへの追加は完了しています。Unityでの配置へ進んでください。更新したい場合は、先に<a href="#package-update">更新・削除するとき</a>を確認します。</p>
-    <span class="step-hint">見つからない場合は、手順2のチェックと、Manage Packagesの <strong>Selected Repos</strong> に配布元が含まれているかを確認してください。別のプロジェクトに導入済みでも、今回のプロジェクトには追加が必要です。</span>
-  </li>
-</ol>
+<p><a class="button play" href="{{ site.vcc_url }}">VCCに配布元を登録する {% include icon.html name="external" %}</a></p>
 
-<h2 id="unity-setup">Unityでギミックを配置する</h2>
+ブラウザーで確認が出たら **CreatorCompanion を開く** を選びます。
 
-すでにシーンにギミックを配置している場合は、本体を追加せず、既存の配置と動作を確認してください。更新する場合は[更新・削除するとき](#package-update)へ進みます。
+{% include shot.html file="vcc-add-repo.webp" w=1094 h=330 alt="ブラウザーの確認画面で「CreatorCompanion を開く」を選択" %}
 
-<ol class="steps">
-  <li><strong>Unityにギミックを配置する</strong><br>追加が完了したらVCCの <strong>Open Project</strong> からUnityを開きます。<br>Unity上部の <code>Tools → Aramaa → だこちてギミック【ワールド版】</code> を開き、目的のモードの「〜モードをワールドに配置」を選びます。<strong>配置するモードは1つだけ</strong>です。
-    <figure class="install-menu-shot">
-      <a href="{{ '/assets/img/unity-placement-menu.webp' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Unityのモード配置メニューを原寸で表示">
-        <img src="{{ '/assets/img/unity-placement-menu.webp' | relative_url }}" alt="UnityのTools → Aramaa → だこちてギミック【ワールド版】を開いた画面。だこちて・投げ合い・組体操・カスタムの配置メニューが並ぶ。" loading="lazy" decoding="async" width="974" height="142">
-      </a>
-      <figcaption>画像をクリックすると原寸で表示できます。</figcaption>
-    </figure>
-  </li>
-  <li><strong>「TMP Importer」が表示された場合は初期設定する</strong><br>これはエラーではありません。上段の <strong>Import TMP Essentials</strong> をクリックし、読み込みが終わったらウィンドウを閉じてください。下段の <strong>Import TMP Examples &amp; Extras</strong> は、このギミックを使うためには必要ありません。
-    <figure class="install-menu-shot install-tmp-shot">
-      <a href="{{ '/assets/img/tmp-importer.webp' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="TMP Importerの画面を拡大表示">
-        <img src="{{ '/assets/img/tmp-importer.webp' | relative_url }}" alt="TMP Importerの画面。上段のImport TMP Essentialsボタンをクリック。下段のImport TMP Examples &amp; Extrasは操作不要。" loading="lazy" width="649" height="247">
-      </a>
-      <figcaption>「Import TMP Essentials」を1回クリックします（画像をクリックすると拡大できます）。</figcaption>
-    </figure>
-    <span class="step-hint">この画面が出なければ、この手順は不要です。</span>
-  </li>
-  <li><strong>ワールドで確認する</strong><br>常設UIを使いやすい場所に置き、ワールドの <code>EventSystem</code> が1つあることを確認します。UdonSharpをコンパイルし、VRChat SDKでビルドして、UI操作・抱っこ・解除を確認してください。複数人での動作と、利用する端末での操作も確認します。</li>
-</ol>
+VCCの **Add Repository** で、配布元が「あらまあ素敵なショップ」、URLが次のものと一致していることを確認します。
 
-## どのモードを配置する？
+<div class="copy-line">
+  <code id="listing-url">{{ site.listing_url }}</code>
+  {% include copy.html target="listing-url" label="URLをコピー" %}
+</div>
 
-| モード | 遊び方 |
-|---|---|
-| **だこちて** | 抱っこ → 離すと固定 |
-| **組体操** | 抱っこをつなげる → 離すと固定 |
-| **投げ合い** | 抱っこ → 離すと投げる |
-| **カスタム** | ワールド制作者が動作を調整する |
+注意事項を読み、**I Understand, Add Repository** を押します。
 
-<div class="note"><strong>配置は1 Sceneにつき1つだけ。</strong> 主要3モードは初期設定済みです。ワールドに既存の <code>EventSystem</code> がない場合は1つ用意してください。</div>
+{% include shot.html file="vcc-add-repository-confirm.webp" w=1177 h=601 alt="Add Repositoryで配布元と、Included Packagesにあるだこちてギミック【ワールド版】を確認" %}
 
-### 常設UIを配置・複製する
+<details>
+  <summary>VCCが開かない</summary>
+  <p>VCCを起動し、<strong>Settings → Packages → Add Repository</strong> に上記のURLを貼り付けます。<strong>Add</strong> を押して、配布元を確認してから登録します。</p>
+</details>
+<details>
+  <summary>「You have already added this repository.」と表示された</summary>
+  <p>配布元は登録済みです。<strong>Cancel</strong> で閉じて<a href="#vcc-package">手順2</a>へ進みます。プロジェクトに本体が入っているかどうかは、次の手順で確認できます。</p>
+  <div class="repo-warning">
+    <img src="{{ '/assets/img/vcc-settings-repo-added-q75.webp' | relative_url }}" alt="VCCのリポジトリ登録欄に、登録済みの警告が出ている例" loading="lazy" width="969" height="603">
+  </div>
+</details>
 
-選んだモードのPrefab直下にある `DakoUI`／`GymnasticsUI`／`BattleUI` を移動して、利用者が操作しやすい場所に置きます。Desktop・VRとも常設UIから許可を設定できます。DesktopはPキーを1秒間長押し、VRは右スティックを下に約1秒間長押しして本人用UIを開くこともできます。非VRのモバイル操作では常設UIを使います。詳しくは[遊び方]({{ '/play/' | relative_url }})をご覧ください。
+<h2 id="vcc-package"><span class="step">2</span>プロジェクトに本体を追加する</h2>
 
-複数箇所に置く場合は、同じシステム内の上記UIルートを複製してください。`Panel` だけや、ギミックの本体Prefab全体は複製しません。元と同じシステムへの参照を保つと、どの常設UIからでも本人の同じ許可設定を変更できます。
+本体の追加は**ワールドのプロジェクトごと**に必要です。VCCの **Settings → Packages → Installed Repositories** で「あらまあ素敵なショップ」にチェックを入れてください。
 
-### カスタムモードを使う場合
+{% include shot.html file="vcc-repository-enabled.webp" w=1174 h=602 alt="Installed Repositoriesで「あらまあ素敵なショップ」の左側にチェックが入った状態" %}
 
-カスタムモードは、抱っこ・投げ・固定などの動作を調整する制作者向けです。ルートのInspectorで初期設定を調整し、常設の `CustomUI` と、ワールド設定・管理権限のUIを配置します。常設UIを増やす場合は `CustomUI` だけを複製します。
+1. **Projects** に戻り、ワールドを作るプロジェクトの **Manage Project** を開きます。
+2. **Manage Packages** で「**{{ site.title }}**」を検索します。
+3. **Installed Version** が **Not Installed** なら、右端の「＋」を押します。確認が表示されたら、内容を確認して追加します。
 
-実行中の共有設定を変更できるのは、管理権限UIで選ばれた管理者です。「離した位置・姿勢に固定する」がONの場合は、「投げを許可」もONであっても、離すと固定されます。
+{% include shot.html file="vcc-manage-packages.webp" w=1146 h=263 alt="Manage Packagesの検索結果。Not Installedの行の右端に追加用の＋ボタン" caption="Installed Version に版番号が出れば追加完了です。画像の Latest Version は撮影当時のものです。" %}
 
-主要3モードの操作説明は初期設定に合わせた内容です。制作者が動作を変更する場合は、利用者向けの案内も合わせて調整してください。
+<h3 id="missing-package">VCCにパッケージが出てこないとき</h3>
 
-### Prefabから直接配置する場合
+[配布元にチェック](#vcc-package)が入っているか、検索欄の **Selected Repos** に「あらまあ素敵なショップ」が含まれているかを確認します。アバター用と間違えないよう、名前の末尾の「【ワールド版】」まで確認してください。
 
-<code>Packages/jp.aramaa.player-carry-and-throw/Runtime/Prefabs/</code> にある以下のPrefabを1つ選びます。
+すでに版番号が表示されている場合は、[Unityでの配置](#unity-setup)か[更新の手順](#package-update)に進みます。
 
-- だこちて：<code>PlayerCarryAndThrow_Dako.prefab</code>
-- 組体操：<code>PlayerCarryAndThrow_Gymnastics.prefab</code>
-- 投げ合い：<code>PlayerCarryAndThrow_Battle.prefab</code>
-- カスタム：<code>PlayerCarryAndThrow_Custom.prefab</code>
+<h2 id="unity-setup"><span class="step">3</span>Unityでモードを1つ配置する</h2>
 
-共通ベースの `PlayerCarryAndThrow_Base.prefab` やUI部品を、導入用の本体として直接配置しないでください。
+<h3 id="どのモードを配置する">どのモードを配置する？</h3>
+
+| やりたいこと | 選ぶモード | 常設パネル |
+|:---|:---|:---|
+| 離した場所で固定 | [だこちて]({{ '/play/' | relative_url }}#mode-dako) | `DakoUI` |
+| 複数人でつながる | [組体操]({{ '/play/' | relative_url }}#mode-gymnastics) | `GymnasticsUI` |
+| 視線方向へ投げる | [投げ合い]({{ '/play/' | relative_url }}#mode-battle) | `BattleUI` |
+| 動作・許可を調整 | [カスタム](#custom) | `CustomUI` |
+
+1. VCCの **Open Project** からUnityを開き、配置先のシーンを開きます。
+2. 再生を停止し、上部の **Tools → Aramaa → {{ site.title }}** を開きます。
+3. 選んだモードの **「〜モードをワールドに配置」** を押してください。配置した本体が選択されます。
+
+{% include shot.html file="unity-placement-menu.webp" w=974 h=142 alt="UnityのToolsメニューにある、だこちて・投げ合い・組体操・カスタムの配置項目" %}
+
+**本体は1シーンに1つだけ**です。配置できないときは、編集中のシーンと、非アクティブなものも含めて既存の本体がないかを確認します。
+
+<details>
+  <summary>「TMP Importer」が開いたとき</summary>
+  <p>文字表示の初期設定です。上段の <strong>Import TMP Essentials</strong> を1回押し、読み込みが終わったら閉じます。下段の Examples &amp; Extras は不要です。</p>
+  {% include shot.html file="tmp-importer.webp" w=649 h=247 alt="TMP Importerの上段にあるImport TMP Essentials" small=true %}
+  <p>閉じてしまった場合は、Unityの <strong>Window → TextMeshPro → Import TMP Essential Resources</strong> から読み込めます。</p>
+</details>
+<details id="prefabから直接配置する場合">
+  <summary>メニューを使わず、Prefabから直接配置する場合</summary>
+  <p><code>Packages/jp.aramaa.player-carry-and-throw/Runtime/Prefabs/</code> から次のいずれか1つをシーンにドラッグします。</p>
+  <ul>
+    <li>だこちて　<code>PlayerCarryAndThrow_Dako.prefab</code></li>
+    <li>組体操　<code>PlayerCarryAndThrow_Gymnastics.prefab</code></li>
+    <li>投げ合い　<code>PlayerCarryAndThrow_Battle.prefab</code></li>
+    <li>カスタム　<code>PlayerCarryAndThrow_Custom.prefab</code></li>
+  </ul>
+  <p>共通ベースの <code>PlayerCarryAndThrow_Base.prefab</code> やUI部品は本体として配置しないでください。</p>
+</details>
+
+<h2 id="ui-setup"><span class="step">4</span><span id="常設uiを配置複製する">常設パネルを配置する</span></h2>
+
+本体直下にある[選んだモードの常設パネル](#どのモードを配置する)を、利用者の手が届く位置に移動します。たとえば、だこちてモードなら `DakoUI` を移動します。非VRのモバイルではこのパネルから許可を変更します。
+
+複数の場所に置くときは、**同じ本体の下で常設パネルのルートだけ**を複製します。本体への参照はそのままにしてください。どのパネルからでも本人の同じ設定を変更できます。`Panel` 単体、本体全体、`Local` 内の呼び出し用パネルは複製しません。
+
+**ワールドに `EventSystem` が1つあること**も確認して、シーンを保存します。パネルが操作できない場合は、操作用Canvasのレイヤーが `Default` か、`VRCUiShape` と `GraphicRaycaster` があるかも確認してください。
+
+<h2 id="check"><span class="step">5</span>公開前に確認する</h2>
+
+- **配置と表示**　パネルが読める位置にあり、変更した設定と案内文が合っているか確認します。独自の文章やプレイヤー名を表示する場合は、必要な文字を含むフォントを用意してください。
+- **解除後の位置**　本体のInspectorで「詳細設定・単位」を開き、「安全解除の地形レイヤー」を床や地形に合わせ、「安全解除の予備地点」には安全なスポーン地点のTransformを指定します。
+- **動作**　UdonSharpをコンパイルし、VRChat SDKでテストビルドします。使用する端末でパネルを開き、許可を切り替えます。複数人で[抱っこ・モード別の動作・解除]({{ '/play/' | relative_url }})まで確認してください。
+- **クレジット**　同梱効果音を使う場合は、本体の `CreditsUI` を読みやすい位置に置くなど、[第三者素材の通知とクレジット]({{ site.notices_url }})に沿って表示してください。
+
+<details>
+  <summary>ワールド説明などに記載する効果音のクレジット例</summary>
+  <p>効果音：OtoLogic (https://otologic.jp/) / CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)</p>
+  <p>音源を改変した場合は、変更内容も表示してください。</p>
+</details>
+
+<h2 id="custom"><span id="カスタムモードを使う場合">カスタムモードの設定</span></h2>
+
+主要3モードは設定済みです。投げや固定、許可などを細かく調整したい場合は、[手順3](#unity-setup)でカスタムモードを選びます。
+
+1. 本体のInspectorで「起動時のモード」を確認します。個別の初期値を使う場合は「カスタム」を選び、投げ・固定・ジャンプ解除などを設定します。
+2. 本体にある常設の `CustomUI`、ワールド設定用の `WorldSettingsUI`、管理権限用の `WorldAuthorityUI` を操作しやすい場所に移動します。増やすのは `CustomUI` だけです。
+3. 実行中の共有設定は、管理権限パネルで選ばれた管理者が変更できます。変更できる人と、実際の動作を確認しておきましょう。
+
+**「離した位置・姿勢に固定」がONの間は固定が優先**されます。投げたい場合は固定をOFF、「投げを許可」をONにします。遊び方の案内もワールドの設定に合わせてください。
 
 <h2 id="package-update">更新・削除するとき</h2>
 
-更新前に、配置位置・Inspectorで変更した設定・外部スクリプトからの参照を控え、プロジェクトをバックアップします。VCCで対象プロジェクトの **Manage Project → Manage Packages** を開き、本パッケージに更新が表示されている場合は更新操作を行います。更新がなければ、そのまま使えます。更新後は、ワールド内の表示と操作を再確認してください。
+### VCCで導入した本体を更新する
 
-旧構造のPrefabから更新する場合は、参照や独自設定が自動で引き継がれないことがあります。配置メニューは、シーンに本体があると新しい本体を追加できません。バックアップと設定・参照の記録を済ませてから、次の順に移行してください。
+1. プロジェクトをバックアップし、配置位置、Inspectorで変更した設定、外部スクリプトからの参照を控えます。
+2. VCCの **Projects → Manage Project → Manage Packages** で「{{ site.title }}」の **Installed Version** を確認します。すでに **{{ site.manual_version }}** なら今回の更新は不要です。
+3. 旧版の場合は対象のパッケージを **{{ site.manual_version }}** に更新し、Unityでシーンを開きます。本体のInspectorで版番号を確認します。
+4. 通常の更新では既存の本体を使います。パネルや参照を確認し、[公開前の確認](#check)を行います。公開済みワールドに反映するには、更新後のワールドを改めてビルド・アップロードします。
 
-1. 旧本体と、別途配置した旧UIをシーンから取り除きます。
-2. 配置メニューから、新しいモードPrefabを1つ配置します。
-3. 控えておいた配置位置・設定を反映し、外部スクリプトなどの参照を新しい本体へ設定し直します。
-4. 本体が1つだけであることと、UI・抱っこ・解除などの動作を確認します。
+<p class="note">Unityで直接 <code>.unitypackage</code> を読み込んだ場合など、導入方法が違うときは同じ本体を重ねて追加せず、導入元の案内を確認してください。判断に迷ったら、現在の版と導入方法を添えて<a href="{{ '/contact/' | relative_url }}">お問い合わせ</a>ください。</p>
 
-削除するときは、先にシーン内の本体・UIと外部スクリプトからの参照を取り除き、その後VCCからパッケージを削除します。ほかのUdonも使用するため、`Assets/SerializedUdonPrograms` フォルダー全体は削除しないでください。
+<details>
+  <summary>旧構造のPrefabから置き換える場合のみ</summary>
+  <p>古い構造のPrefabでは、参照や独自設定が自動で引き継がれない場合があります。バックアップと設定の記録を済ませてから作業してください。</p>
+  <ol>
+    <li>シーンから旧本体と、別に配置した旧UIを取り除きます。</li>
+    <li><a href="#unity-setup">配置メニュー</a>から新しいモードの本体を1つだけ配置します。</li>
+    <li>位置と設定を戻し、外部スクリプトからの参照を新しい本体に設定し直します。</li>
+    <li>本体が1つであることを確認し、シーンを保存してから動作を確認します。</li>
+  </ol>
+</details>
+<details>
+  <summary>ワールドから削除する場合</summary>
+  <p>先にシーン内の本体・UIと外部スクリプトからの参照を取り除き、シーンを保存します。その後、プロジェクトのパッケージをVCCで削除してください。</p>
+  <p>ほかのUdonでも使うため、<strong><code>Assets/SerializedUdonPrograms</code> フォルダー全体は削除しないでください。</strong></p>
+</details>
 
-同梱フォントは現行UI向けです。独自の説明文やプレイヤー名を追加する場合は、必要な文字を含むフォントを用意してください。同梱音源を使う場合は、[第三者素材の通知とクレジット](https://github.com/aramaa-vr/player-carry-and-throw/blob/master/Third%20Party%20Notices.md)も確認してください。
-
-<div class="action-row" id="contact"><a class="primary" href="{{ '/play/' | relative_url }}">遊び方へ進む</a><a href="{{ '/contact/' | relative_url }}">不具合・不明点のお問い合わせ</a></div>
+{% include support.html %}

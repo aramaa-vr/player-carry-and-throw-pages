@@ -1,0 +1,6 @@
+<figure class="shot{% if include.small %} small-shot{% endif %}">
+  <a href="{{ '/assets/img/' | append: include.file | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ include.alt | escape }}（別タブで拡大）">
+    <img src="{{ '/assets/img/' | append: include.file | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.w }}" height="{{ include.h }}" loading="lazy" decoding="async">
+  </a>
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

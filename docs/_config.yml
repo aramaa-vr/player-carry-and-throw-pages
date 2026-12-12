@@ -1,15 +1,14 @@
 title: "だこちてギミック【ワールド版】"
-description: "VRChatワールド用ギミックの導入方法と遊び方"
+description: "VRChatワールドでの抱っこ・組体操・投げ合いの遊び方と、ワールド制作者向けの導入・更新手順。"
 url: "https://aramaa-vr.github.io"
 baseurl: "/player-carry-and-throw-pages"
-remote_theme: just-the-docs/just-the-docs
-plugins:
-  - jekyll-remote-theme
-search_enabled: false
 lang: "ja-JP"
-locale: "ja_JP"
 permalink: pretty
-color_scheme: light
-aux_links:
-  "VCCで追加": "https://aramaa-vr.github.io/vpm-repos/redirect.html"
-footer_content: '© あらまあ素敵なショップ · <a href="https://github.com/aramaa-vr/player-carry-and-throw/blob/master/LICENSE.md">利用規約（ライセンス）</a>'
+
+manual_version: "0.1.3"
+vcc_url: "https://aramaa-vr.github.io/vpm-repos/redirect.html"
+listing_url: "https://aramaa-vr.github.io/vpm-repos/vpm.json"
+license_url: "https://github.com/aramaa-vr/player-carry-and-throw/blob/master/LICENSE.md"
+notices_url: "https://github.com/aramaa-vr/player-carry-and-throw/blob/master/Third%20Party%20Notices.md"
+changelog_url: "https://github.com/aramaa-vr/player-carry-and-throw/blob/master/CHANGELOG.md"
+discord_url: "https://discord.gg/BJ3BpVnMna"

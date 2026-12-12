@@ -1,56 +1,63 @@
 ---
-layout: minimal
-title: "だこちてギミック【ワールド版】"
-description: "VRChatワールドに導入して遊べる抱っこギミック"
+layout: manual
+title: "遊び方と導入ガイド"
+nav_label: "トップ"
 nav_order: 1
 permalink: /
 ---
 
-<div class="hero">
-  <h1 class="hero__title">
-    <img src="{{ '/assets/img/manual-title-960.webp' | relative_url }}"
+<section class="cover">
+  <div class="wrap welcome">
+    <img class="title-art" src="{{ '/assets/img/manual-title-960.webp' | relative_url }}"
          srcset="{{ '/assets/img/manual-title-640.webp' | relative_url }} 640w,
                  {{ '/assets/img/manual-title-960.webp' | relative_url }} 960w,
                  {{ '/assets/img/manual-title-1280.webp' | relative_url }} 1280w,
                  {{ '/assets/img/manual-title.webp' | relative_url }} 1672w"
-         sizes="(min-width: 850px) 800px, 100vw"
-         alt="VRChat ワールド用ギミック だこちてギミック【ワールド版】説明書"
-         width="1672" height="941" fetchpriority="high" loading="eager">
-  </h1>
-  <div class="hero__content">
-      <p>VRChatのワールドで<strong>抱っこ・組体操・投げ合い</strong>を楽しめるギミックです。アバターへの導入は必要ありません。</p>
-      <div class="action-row">
-        <a class="primary" href="{{ '/install/' | relative_url }}">ワールドに導入する</a>
-        <a href="{{ '/play/' | relative_url }}">遊び方を見る</a>
-        <a href="{{ '/contact/' | relative_url }}">不具合・不明点のお問い合わせ</a>
-      </div>
+         sizes="(min-width: 1160px) 616px, (min-width: 851px) 52vw, (min-width: 680px) 640px, 92vw"
+         alt="だこちてギミック【ワールド版】説明書" width="1672" height="941" fetchpriority="high">
+    <div class="welcome-text">
+      <div class="edition"><span>最新版 {{ site.manual_version }}</span><a href="{{ site.changelog_url }}">変更履歴 {% include icon.html name="external" %}</a></div>
+      <h1>{{ page.title }}</h1>
+      <p>VRChatのワールドで、抱っこ・組体操・投げ合いを楽しめます。アバターへの導入は不要です。</p>
+      <a class="button play" href="{{ '/play/' | relative_url }}">{% include icon.html name="game" %}遊び方を見る {% include icon.html name="arrow" %}</a>
+      <a class="button install" href="{{ '/install/' | relative_url }}">{% include icon.html name="box" %}ワールドに導入する {% include icon.html name="arrow" %}</a>
+      <a class="update" href="{{ '/install/' | relative_url }}#package-update">{% include icon.html name="refresh" %}導入済みの方へ　更新手順を見る</a>
+    </div>
   </div>
+</section>
+
+<div class="wrap home">
+  <section aria-labelledby="配置するだけで遊べる3つのモード">
+    <h2 id="配置するだけで遊べる3つのモード">モード別の遊び方</h2>
+    <div class="modes">
+      <a class="dako" href="{{ '/play/' | relative_url }}#mode-dako">
+        <img src="{{ '/assets/img/grab.webp' | relative_url }}" alt="" width="256" height="192">
+        <span><strong>だこちて</strong>抱っこして、離した場所でぴたっと固定。</span>{% include icon.html name="right" %}
+      </a>
+      <a class="gym" href="{{ '/play/' | relative_url }}#mode-gymnastics">
+        <img src="{{ '/assets/img/chain.webp' | relative_url }}" alt="" width="256" height="192">
+        <span><strong>組体操</strong>お互いに抱っこしたり、3人以上でつながったり。</span>{% include icon.html name="right" %}
+      </a>
+      <a class="battle" href="{{ '/play/' | relative_url }}#mode-battle">
+        <img src="{{ '/assets/img/throw.webp' | relative_url }}" alt="" width="256" height="192">
+        <span><strong>投げ合い</strong>力をためて、手を離したときの視線方向へ投げる。</span>{% include icon.html name="right" %}
+      </a>
+    </div>
+    <div class="custom-line">
+      <span>本体は1シーンに1つ。動作を調整したい制作者の方へ</span>
+      <a href="{{ '/install/' | relative_url }}#custom">{% include icon.html name="settings" %}カスタムモードの設定 {% include icon.html name="right" %}</a>
+    </div>
+  </section>
+  <section class="shortcuts">
+    <h2>よくある質問</h2>
+    <div class="questions">
+      <a href="{{ '/play/' | relative_url }}#release">抱っこや固定を解除するには？ {% include icon.html name="right" %}</a>
+      <a href="{{ '/install/' | relative_url }}#missing-package">VCCにパッケージが出てこない {% include icon.html name="right" %}</a>
+      <a href="{{ '/play/' | relative_url }}#cannot-grab">相手をつかめないときは？ {% include icon.html name="right" %}</a>
+      <a href="{{ '/install/' | relative_url }}#unity-setup">Unityでどこから配置するの？ {% include icon.html name="right" %}</a>
+      <a href="{{ '/play/' | relative_url }}#tunneling">VRで抱っこ中の視野を調整したい {% include icon.html name="right" %}</a>
+      <a href="{{ '/install/' | relative_url }}#ui-setup">常設の操作パネルを増やすには？ {% include icon.html name="right" %}</a>
+    </div>
+  </section>
+  {% include support.html %}
 </div>
-
-## 配置するだけで遊べる3つのモード
-
-<div class="tiles">
-  <div class="tile">
-    <img src="{{ '/assets/img/grab.webp' | relative_url }}" alt="抱っこするイラスト">
-    <h3>だこちて</h3>
-    <p>抱っこして、離した場所で固定。</p>
-  </div>
-  <div class="tile">
-    <img src="{{ '/assets/img/chain.webp' | relative_url }}" alt="連鎖で抱っこするイラスト">
-    <h3>組体操</h3>
-    <p>抱っこしている人を、さらに抱っこ。</p>
-  </div>
-  <div class="tile">
-    <img src="{{ '/assets/img/throw.webp' | relative_url }}" alt="投げ合いのイラスト">
-    <h3>投げ合い</h3>
-    <p>相手を抱っこして、離すと投げられます。</p>
-  </div>
-</div>
-
-細かく動作を調整したい制作者向けに、カスタムモードも用意しています。主要3モードを含め、本体は1シーンにつき1つ配置します。
-
-<div class="note"><strong>遊ぶときは相手の同意を大切に。</strong> 抱っこする・抱っこされる許可は、ワールド内の個人UIから変更できます。</div>
-
-<p>制作：あらまあ ／ あらまあ素敵なショップ</p>
-
-<p class="legal-links"><a href="https://github.com/aramaa-vr/player-carry-and-throw/blob/master/LICENSE.md">利用規約（ライセンス）</a></p>
