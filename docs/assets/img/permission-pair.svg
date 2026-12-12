@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="204" viewBox="0 0 380 204" role="img" aria-labelledby="title desc" lang="ja">
+  <title id="title">あなたが相手を抱っこする場合の許可</title>
+  <desc id="desc">あなたは自分のパネルで「抱っこする」、相手は相手のパネルで「抱っこされる」がONか確認します。すでにONなら操作は不要です。</desc>
+  <defs>
+    <g id="person" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <circle cx="10" cy="6" r="4"/>
+      <path d="M2.5 19a7.5 6 0 0 1 15 0"/>
+    </g>
+    <g id="enabled">
+      <rect width="53" height="28" rx="14" fill="#a93664"/>
+      <circle cx="39" cy="14" r="10" fill="#fff"/>
+      <path d="m9 14 3 3 6-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="62" y="21" font-size="19" font-weight="700" fill="#a93664" font-family="Arial,sans-serif">ON</text>
+    </g>
+  </defs>
+  <g font-family="'Hiragino Sans','Yu Gothic Medium','Yu Gothic',Meiryo,sans-serif" font-weight="700" fill="#38293f">
+    <text x="190" y="20" text-anchor="middle" font-size="17">あなたが相手を抱っこする場合</text>
+    <rect x="1" y="36" width="183" height="128" rx="15" stroke="#efc3d5" fill="#fff2f6"/>
+    <rect x="196" y="36" width="183" height="128" rx="15" stroke="#dacded" fill="#f5f1ff"/>
+    <use href="#person" x="21" y="48" color="#a52859"/>
+    <use href="#person" x="223" y="48" color="#67418f"/>
+    <text x="48" y="65" font-size="16" fill="#a52859">あなたのパネル</text>
+    <text x="250" y="65" font-size="16" fill="#67418f">相手のパネル</text>
+    <g text-anchor="middle" font-size="21">
+      <text x="92" y="103">抱っこする</text>
+      <text x="288" y="103">抱っこされる</text>
+    </g>
+    <use href="#enabled" x="47" y="119"/>
+    <use href="#enabled" x="242" y="119"/>
+    <text x="190" y="193" text-anchor="middle" font-size="16" fill="#584960">すでにONなら、操作は不要です。</text>
+  </g>
+</svg>

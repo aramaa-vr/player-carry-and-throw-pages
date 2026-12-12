@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="292" viewBox="0 0 380 292" role="img" aria-labelledby="title desc" lang="ja">
+  <title id="title">だこちてモードで常設パネルを増やすときの階層図</title>
+  <desc id="desc">本体 PlayerCarryAndThrow_Dako は1つだけです。その直下の DakoUI を同じ本体の下で複製します。子の Panel 単体や、Local の中の DakoMenu は複製しません。一部の項目を抜粋した図です。</desc>
+  <rect x="1" y="1" width="378" height="290" rx="15" fill="#fffcfe" stroke="#eadfe7"/>
+  <g font-family="'Hiragino Sans','Yu Gothic Medium','Yu Gothic',Meiryo,sans-serif" fill="#38293f" font-size="16">
+    <text x="16" y="30" font-weight="700" font-size="17">常設パネルを増やすとき</text>
+    <text x="362" y="30" text-anchor="end" fill="#695e70" font-size="15">だこちてモード・抜粋</text>
+    <path d="M16 44H364" stroke="#eadfe7"/>
+    <g fill="none" stroke="#b9a9bd" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M25 83V258H47M25 111H47M25 188H47"/>
+      <path d="M60 131V152H84M60 201V223H84"/>
+    </g>
+    <g transform="translate(15 58)" stroke="#775397" stroke-width="1.7" stroke-linejoin="round" fill="#f0e9fd">
+      <path d="m10 0 10 5v12l-10 5-10-5V5Z"/>
+      <path d="m0 5 10 5 10-5m-10 5v12" fill="none"/>
+    </g>
+    <text x="43" y="75" font-family="Consolas,Menlo,monospace" font-size="16" font-weight="700">PlayerCarryAndThrow_Dako</text>
+    <text x="363" y="75" text-anchor="end" fill="#664388" font-size="15" font-weight="700">本体は1つ</text>
+    <rect x="44" y="91" width="321" height="40" rx="9" fill="#e6f8f2" stroke="#a2d6c7"/>
+    <g fill="none" stroke="#106859" stroke-width="1.8">
+      <rect x="55" y="102" width="13" height="14" rx="2"/>
+      <rect x="61" y="107" width="13" height="14" rx="2" fill="#e6f8f2"/>
+    </g>
+    <g font-family="Consolas,Menlo,monospace" font-size="17">
+      <text x="83" y="117" font-weight="700" fill="#095d50" font-size="18">DakoUI</text>
+      <text x="91" y="158">Panel</text>
+      <text x="54" y="194">Local</text>
+      <text x="91" y="229">DakoMenu</text>
+      <text x="54" y="264">CreditsUI</text>
+    </g>
+    <g text-anchor="end" fill="#605465">
+      <text x="354" y="117" font-weight="700" fill="#095d50">同じ本体の下で複製</text>
+      <text x="354" y="158">単体で複製しない</text>
+      <text x="354" y="229">呼び出し用</text>
+      <text x="354" y="264">クレジット用</text>
+    </g>
+  </g>
+</svg>

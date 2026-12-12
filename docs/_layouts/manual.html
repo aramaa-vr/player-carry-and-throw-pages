@@ -18,8 +18,9 @@
         {% for guide in guides %}
           <a href="{{ guide.url | relative_url }}"{% if guide.url == page.url %} aria-current="page"{% endif %}>{{ guide.nav_label | default: guide.title }}</a>
         {% endfor %}
+        {% if page.toc %}<a class="toc-shortcut" href="#guide-toc" aria-label="このページの目次へ">目次</a>{% endif %}
       </nav>
-      <a class="add-vcc" href="{{ site.vcc_url }}">VCCに登録 {% include icon.html name="external" %}</a>
+      <a class="add-vcc" href="{{ '/install/' | relative_url }}#vcc">VCC導入手順</a>
     </div>
   </header>
   <main id="main-content" tabindex="-1">
@@ -33,7 +34,7 @@
           {% if page.lead %}<p>{{ page.lead }}</p>{% endif %}
         </div>
         {% if page.toc %}
-          <nav class="toc" aria-label="このページの目次">
+          <nav class="toc" id="guide-toc" aria-label="このページの目次">
             <strong>このページの目次</strong>
             {% for item in page.toc %}
               <a href="#{{ item[0] }}">{{ item[1] }}</a>

@@ -1,7 +1,7 @@
 ---
 layout: manual
 title: "遊び方"
-description: "抱っこする・される許可、DesktopとVRの操作、固定の解除、投げ方、トンネリングの設定。"
+description: "抱っこする・される許可、Desktop・VR・モバイルの操作、固定の解除、投げ方、トンネリングの設定。"
 lead: "まず相手に声をかけて、抱っこしてもよいか確認しましょう。アバターへの導入は不要です。"
 nav_order: 2
 permalink: /play/
@@ -24,24 +24,33 @@ toc:
       <dl class="pairs">
         <dt>Desktop</dt><dd><kbd>P</kbd> キーを<strong>1秒長押し</strong></dd>
         <dt>VR</dt><dd><strong>右スティックを下に約1秒</strong>倒す</dd>
-        <dt>モバイル</dt><dd>非VRは常設パネルを使う</dd>
+        <dt>モバイル</dt><dd>非VRではワールドの常設パネルを使う</dd>
       </dl>
     </div>
   </section>
-  <section>
-    <img class="switch" src="{{ '/assets/img/permission.webp' | relative_url }}" alt="" width="64" height="64">
-    <div>
-      <h3><span class="step">2</span>それぞれの許可を確認する</h3>
-      <p>自分は<strong>「抱っこする」をON</strong>に。相手には<strong>「抱っこされる」をON</strong>にしてもらいます。</p>
-      <p>2つの許可は別々に切り替えられます。自分が抱っこするだけなら「抱っこされる」はOFFのままで大丈夫です。</p>
-    </div>
+  <section class="permissions">
+    <h3><span class="step">2</span>ふたりの許可を確認する</h3>
+    <figure class="guide-diagram">
+      <img src="{{ '/assets/img/permission-pair.svg' | relative_url }}" width="380" height="204" alt="あなたが相手を抱っこする場合、あなたは「抱っこする」、相手は「抱っこされる」をそれぞれ自分のパネルでONにします。すでにONなら操作は不要です。">
+    </figure>
+    <p>自分の<strong>「抱っこする」</strong>と相手の<strong>「抱っこされる」</strong>がONなら準備完了です。抱っこするだけなら、自分の「抱っこされる」はOFFのままで大丈夫です。</p>
+    <details>
+      <summary>パネルのどこを確認する？</summary>
+      <p>上部のスイッチで「抱っこする」「抱っこされる」を確認します。「準備中」のときは表示が変わるまで待ちましょう。</p>
+      {% include shot.html file="mode-dako-vr.webp" w=1440 h=1216 alt="だこちてモードのVR用常設パネル。左が「抱っこする」、右が「抱っこされる」。下部にトンネリングの設定" caption="VR用パネルの表示例です。Desktop・非VRのモバイルでは下部の視野設定は表示されません。" %}
+    </details>
   </section>
   <section id="2-抱っこする">
     <img src="{{ '/assets/img/grab.webp' | relative_url }}" alt="相手の腰に手を伸ばす" width="256" height="192">
     <div>
       <h3><span class="step">3</span>近づいて、相手の腰をつかむ</h3>
-      <p><strong>Desktop</strong>では視線の中心を相手の腰に合わせてPickup。<strong>VR</strong>では腰に手を伸ばしてGrab / Pickupします。取っ手は見えません。</p>
-      <p>Desktopは1人、VRは左右の手で1人ずつ抱っこできます。手を離したときの動きは<a href="#modes">モード</a>によって変わります。</p>
+      <p>腰の取っ手は見えません。手放したときの動きは<a href="#modes">モード</a>によって変わります。</p>
+      <dl class="pairs">
+        <dt>Desktop</dt><dd>画面中央を相手の腰に合わせて<strong>左クリック</strong>（Pickup）。押し続ける必要はありません。手放すときは<strong>右クリック</strong>（Drop）です。抱っこできるのは1人です。</dd>
+        <dt>VR</dt><dd>腰へ手を伸ばしてつかみます（Grab / Pickup）。左右の手で1人ずつ抱っこできます。</dd>
+        <dt>モバイル</dt><dd>画面中央を相手の腰に合わせ、タッチ設定に応じて腰をタップするか、照準で選びます。手放すときは画面のドロップ操作を使います。</dd>
+      </dl>
+      <p class="hint">マウス操作は標準設定の例です。<a href="https://help.vrchat.com/hc/en-us/articles/19659443577491-VRChat-Mobile-Controls">モバイルの操作設定（VRChat公式・英語）</a></p>
     </div>
   </section>
 </div>
@@ -67,38 +76,53 @@ toc:
 
 ここでは **{{ site.manual_version }} の標準設定**を紹介します。設定やバージョンによって動きが違うときは、ワールド内の案内をご確認ください。
 
+{% capture mode_start %}<p class="mode-start">まずは相手に声をかけて、<a href="#start">ふたりの許可とつかみ方を確認</a>しましょう。</p>{% endcapture %}
+
 <section class="mode dako" id="mode-dako">
   <h3><img alt="" width="256" height="192" loading="lazy" src="{{ '/assets/img/release.webp' | relative_url }}">だこちてモード</h3>
+  {{ mode_start }}
   <p>相手を抱っこして、好きな場所で手を離すと<strong>その位置と姿勢で固定</strong>できます。VRでは、相手をつかんだまま手首を回すと相手の角度も変えられます。</p>
   <p>降りるときは、抱っこされた人がジャンプします。</p>
-  {% include old-panel.html file="mode-dako.webp" mode="だこちて" %}
+  {% include mode-panel.html file="mode-dako.webp" mode="だこちて" %}
 </section>
 
 <section class="mode gym" id="mode-gymnastics">
   <h3><img alt="" width="256" height="192" loading="lazy" src="{{ '/assets/img/chain.webp' | relative_url }}">組体操モード</h3>
+  {{ mode_start }}
   <p>2人でお互いを抱っこしたり、<strong>抱っこしている人をさらに抱っこ</strong>したりできます。3人でつながるときは、真ん中の人が「抱っこする」「抱っこされる」を両方ONにしましょう。</p>
   <p>手を離すとその場所で固定されます。降りたい人がジャンプすると、自分の抱っこや固定を解除できます。</p>
-  {% include old-panel.html file="mode-gymnastics.webp" mode="組体操" %}
+  {% include mode-panel.html file="mode-gymnastics.webp" mode="組体操" %}
 </section>
 
 <section class="mode battle" id="mode-battle">
   <h3><img alt="" width="256" height="192" loading="lazy" src="{{ '/assets/img/throw.webp' | relative_url }}">投げ合いモード</h3>
+  {{ mode_start }}
   <p>抱っこして、<strong>手を離す瞬間に見ている方向</strong>へ投げます。先に投げたい方向を向きましょう。</p>
   <ul>
-    <li><strong>Desktop</strong>では抱っこが成立してからUseを長押しして力をため、Useを離すと投げます。</li>
+    <li><strong>Desktop</strong>では抱っこが成立してから、もう一度マウスの左ボタンを押し続けます（Use）。力がたまったら、投げたい方向を向いてボタンを離します。</li>
     <li><strong>VR</strong>では抱っこしている手を動かして力をため、手を離すと投げます。手を振る方向は投げる向きに影響しません。</li>
+    <li><strong>モバイル</strong>では抱っこした後、持っている物を使う操作（Use）を長押しします。ゲージを見ながら、投げたい方向を向いて指を離します。</li>
   </ul>
   <p>ゲージが0%でも投げます。固定とジャンプ解除は無効です。<a href="#release">投げずに降ろす方法</a></p>
-  {% include old-panel.html file="mode-battle.webp" mode="投げ合い" %}
+  {% include mode-panel.html file="mode-battle.webp" mode="投げ合い" %}
 </section>
 
 ### カスタムモード
 
+{{ mode_start }}
+
 抱っこや投げ、ジャンプでの解除はワールドの設定によって変わります。固定と投げが両方ONなら、手を離すと固定されます。抱っこ中のジャンプ解除がOFFでも、固定された後は自分のジャンプで解除できます。
+
+{% include mode-panel.html file="mode-custom.webp" mode="カスタム" h=806 %}
 
 <h2 id="tunneling"><span id="抱っこ中のトンネリングvr専用">抱っこ中のトンネリング（VR専用）</span></h2>
 
 抱っこされている間、自分の視野の周辺を暗くできます。全4モードで、本人用または常設パネルの「抱っこ中のトンネリング」の左右の矢印で選びます。
+
+<figure class="guide-diagram vision">
+  <img src="{{ '/assets/img/tunneling-comparison.svg' | relative_url }}" alt="同じ景色での比較。なしでは全体が見え、低、高の順に正面の明るい範囲が狭くなります。" width="636" height="224" loading="lazy">
+  <figcaption>見え方のイメージです。実際に見える範囲はVR機器によって異なります。</figcaption>
+</figure>
 
 <dl class="pairs options">
   <dt>なし（初期値）</dt><dd>視野をそのままにします。</dd>

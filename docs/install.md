@@ -8,7 +8,7 @@ permalink: /install/
 icon: box
 copy: true
 toc:
-  - [prepare, はじめに]
+  - [prepare, 導入前の確認]
   - [vcc, 1. VCCに配布元を登録]
   - [vcc-package, 2. プロジェクトに追加]
   - [unity-setup, 3. Unityで配置]
@@ -18,7 +18,13 @@ toc:
   - [package-update, 更新・削除]
 ---
 
-<h2 id="prepare">どこから始める？</h2>
+<h2 id="prepare">導入前の確認</h2>
+
+**Unity 2022.3のVRChat Worldsプロジェクト**を使用します。必要なパッケージはWorlds SDK 3.10.5以上・4.0.0未満、TextMesh Pro 3.0.6、uGUI 1.0.0です。
+
+[利用規約（ライセンス）]({{ site.license_url }})を確認し、**追加・更新前にプロジェクトをバックアップ**してください。すでにシーンに本体がある場合は、重ねて配置しないでください。
+
+### どこから始める？
 
 <nav class="start-links" aria-label="現在の状況から手順を選ぶ">
   <a href="#vcc">初めて導入する<span>1. 配布元を登録 {% include icon.html name="right" %}</span></a>
@@ -27,17 +33,13 @@ toc:
   <a href="#package-update">旧版から更新したい<span>更新の手順 {% include icon.html name="right" %}</span></a>
 </nav>
 
-[利用規約（ライセンス）]({{ site.license_url }})を確認し、**追加・更新前にプロジェクトをバックアップ**してください。すでにシーンに本体がある場合は、重ねて配置しないでください。
-
-**Unity 2022.3のVRChat Worldsプロジェクト**を使用します。必要なパッケージはWorlds SDK 3.10.5以上・4.0.0未満、TextMesh Pro 3.0.6、uGUI 1.0.0です。
-
-<p class="hint">この説明は {{ site.manual_version }} 向けです。画像内の版番号は撮影時の例です。手順の画像を選ぶと別タブで拡大できます。</p>
+<p class="hint">この説明は {{ site.manual_version }} 向けです。画像内の版番号は撮影時の例です。スクリーンショットを選ぶと別タブで拡大できます。</p>
 
 <h2 id="vcc"><span class="step">1</span><span id="vccでパッケージを追加する">VCCに配布元を登録する</span></h2>
 
-VRChat Creator Companion（VCC）に、パッケージの配布元を登録します。**登録は初回だけ**です。
+VRChat Creator Companion（VCC）にパッケージの配布元を登録します。**登録は初回だけ**です。登録済みの方は[手順2](#vcc-package)へ進んでください。
 
-<p><a class="button play" href="{{ site.vcc_url }}">VCCに配布元を登録する {% include icon.html name="external" %}</a></p>
+<p><a class="button play" href="{{ site.vcc_url }}" target="_blank" rel="noopener noreferrer">配布元を登録（別タブ） {% include icon.html name="external" %}</a></p>
 
 ブラウザーで確認が出たら **CreatorCompanion を開く** を選びます。
 
@@ -53,6 +55,8 @@ VCCの **Add Repository** で、配布元が「あらまあ素敵なショップ
 注意事項を読み、**I Understand, Add Repository** を押します。
 
 {% include shot.html file="vcc-add-repository-confirm.webp" w=1177 h=601 alt="Add Repositoryで配布元と、Included Packagesにあるだこちてギミック【ワールド版】を確認" %}
+
+登録が済んだら、このページに戻り、[手順2でプロジェクトに本体を追加](#vcc-package)してください。
 
 <details>
   <summary>VCCが開かない</summary>
@@ -74,7 +78,8 @@ VCCの **Add Repository** で、配布元が「あらまあ素敵なショップ
 
 1. **Projects** に戻り、ワールドを作るプロジェクトの **Manage Project** を開きます。
 2. **Manage Packages** で「**{{ site.title }}**」を検索します。
-3. **Installed Version** が **Not Installed** なら、右端の「＋」を押します。確認が表示されたら、内容を確認して追加します。
+3. [必要環境と利用規約](#prepare)を確認し、追加先の**ワールド用プロジェクトをバックアップ**しておきます。
+4. **Installed Version** が **Not Installed** なら、右端の「＋」を押します。確認が表示されたら、内容を確認して追加します。
 
 {% include shot.html file="vcc-manage-packages.webp" w=1146 h=263 alt="Manage Packagesの検索結果。Not Installedの行の右端に追加用の＋ボタン" caption="Installed Version に版番号が出れば追加完了です。画像の Latest Version は撮影当時のものです。" %}
 
@@ -125,14 +130,28 @@ VCCの **Add Repository** で、配布元が「あらまあ素敵なショップ
 
 本体直下にある[選んだモードの常設パネル](#どのモードを配置する)を、利用者の手が届く位置に移動します。たとえば、だこちてモードなら `DakoUI` を移動します。非VRのモバイルではこのパネルから許可を変更します。
 
+<figure class="guide-diagram">
+  <img src="{{ '/assets/img/dako-hierarchy.svg' | relative_url }}" alt="だこちてモードで常設パネルを増やすときは、PlayerCarryAndThrow_Dako直下のDakoUIを複製します。子のPanel単体やLocal内のDakoMenuは複製しません。" width="380" height="292" loading="lazy">
+</figure>
+
 複数の場所に置くときは、**同じ本体の下で常設パネルのルートだけ**を複製します。本体への参照はそのままにしてください。どのパネルからでも本人の同じ設定を変更できます。`Panel` 単体、本体全体、`Local` 内の呼び出し用パネルは複製しません。
 
 **ワールドに `EventSystem` が1つあること**も確認して、シーンを保存します。パネルが操作できない場合は、操作用Canvasのレイヤーが `Default` か、`VRCUiShape` と `GraphicRaycaster` があるかも確認してください。
 
 <h2 id="check"><span class="step">5</span>公開前に確認する</h2>
 
+### 抱っこを解除した後の位置
+
+Hierarchyで本体を選び、Inspectorの「詳細設定・単位」を開きます。
+
+- **安全解除の地形レイヤー**　床や地形に使っているレイヤーを選びます。
+- **安全解除の予備地点**　安全に立てるスポーン地点のオブジェクトをHierarchyからこの欄にドラッグし、Transformを指定します。安全な接地位置が記録されていないときに使います。
+
+{% include shot.html file="unity-safe-release.webp" w=600 h=292 small=true alt="Inspectorの詳細設定・単位。下の2項目で地形レイヤーと予備地点を設定した例" caption="床がDefaultとEnvironmentにあり、予備地点にSpawnを指定した例です。ご自身のワールドに合わせて設定してください。" %}
+
+### 表示と動作の確認
+
 - **配置と表示**　パネルが読める位置にあり、変更した設定と案内文が合っているか確認します。独自の文章やプレイヤー名を表示する場合は、必要な文字を含むフォントを用意してください。
-- **解除後の位置**　本体のInspectorで「詳細設定・単位」を開き、「安全解除の地形レイヤー」を床や地形に合わせ、「安全解除の予備地点」には安全なスポーン地点のTransformを指定します。
 - **動作**　UdonSharpをコンパイルし、VRChat SDKでテストビルドします。使用する端末でパネルを開き、許可を切り替えます。複数人で[抱っこ・モード別の動作・解除]({{ '/play/' | relative_url }})まで確認してください。
 - **クレジット**　同梱効果音を使う場合は、本体の `CreditsUI` を読みやすい位置に置くなど、[第三者素材の通知とクレジット]({{ site.notices_url }})に沿って表示してください。
 
@@ -165,6 +184,7 @@ VCCの **Add Repository** で、配布元が「あらまあ素敵なショップ
 
 <details>
   <summary>旧構造のPrefabから置き換える場合のみ</summary>
+  <p>置き換えが必要か分からない場合は、<strong>今の本体を残したまま</strong>、版番号とHierarchyの画像を添えて<a href="{{ '/contact/' | relative_url }}">お問い合わせ</a>ください。</p>
   <p>古い構造のPrefabでは、参照や独自設定が自動で引き継がれない場合があります。バックアップと設定の記録を済ませてから作業してください。</p>
   <ol>
     <li>シーンから旧本体と、別に配置した旧UIを取り除きます。</li>

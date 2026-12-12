@@ -1,4 +1,4 @@
-<figure class="shot{% if include.small %} small-shot{% endif %}">
+<figure class="shot"{% if include.small %} style="max-width: {{ include.w | plus: 2 }}px"{% endif %}>
   <a href="{{ '/assets/img/' | append: include.file | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ include.alt | escape }}（別タブで拡大）">
     <img src="{{ '/assets/img/' | append: include.file | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.w }}" height="{{ include.h }}" loading="lazy" decoding="async">
   </a>

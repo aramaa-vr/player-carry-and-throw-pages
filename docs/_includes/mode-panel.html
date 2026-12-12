@@ -1,0 +1,6 @@
+{% assign panel_alt = include.mode | append: 'モードの常設パネル。上部に「抱っこする」と「抱っこされる」のスイッチ、下部に呼び出し操作とバージョン' %}
+{% assign panel_height = include.h | default: 1066 %}
+<details>
+  <summary>{{ include.mode }}モードの操作パネルを見る</summary>
+  {% include shot.html file=include.file w=1440 h=panel_height alt=panel_alt caption="Desktop用パネルの表示例です。画像を選ぶと別タブで拡大できます。" %}
+</details>

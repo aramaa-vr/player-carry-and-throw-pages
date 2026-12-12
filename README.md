@@ -15,13 +15,19 @@
 - 共通レイアウトは [`manual.html`](docs/_layouts/manual.html)、配色・余白・レスポンシブ表示は [`custom.css`](docs/assets/css/custom.css) にあります。外部テーマや外部フォントを必要としません。
 - `nav_order` があるページがヘッダーに並びます。長いページの `toc` は各見出しのIDと表示名の組です。本文へのリンクには `relative_url` を使い、既存のURL・見出しIDは残します。特に `/install/#unity-setup`、`/install/#package-update`、`/play/#mode-…`、両ページの `#contact` は外部からも参照される可能性があります。
 - [`copy.js`](docs/assets/js/copy.js) はVCCの配布元URLと報告テンプレートのコピー用です。JavaScriptを無効にしても本文を読んで選択できます。
+- ヘッダーの「VCC導入手順」は説明書内の `/install/#vcc` に案内します。外部のVCC登録ページは手順1から別タブで開きます。狭い画面では遊び方・導入ページのヘッダーに「目次」も表示します。
 - 版を更新するときは `manual_version` を変更し、該当する通常版のパッケージの `package.json`、README、CHANGELOG、Prefab・操作UI、同じ版の導入・仕様資料と本文を照合します。利用規約と第三者素材の通知は配布リポジトリの原文へリンクします。
 
 ## 画像と動画
 
 タイトル画像 `manual-title*.webp` は幅640・960・1280・1672pxを表示環境に応じて読み分けます。VCC・Unity・Discordの画像は [`shot.html`](docs/_includes/shot.html) から拡大できます。`vcc-settings-repo-added-q75.webp` は元画像下部の「プロジェクトに入っています」という注記が不正確なため、警告部分だけ表示します。
 
-`mode-*.webp` は旧版です。折りたたみの見出しと注記は [`old-panel.html`](docs/_includes/old-panel.html) にまとめています。現行版の画像に差し替えるときは、許可スイッチ、Pキーの案内、VR専用設定の有無と版番号を確認し、注記も更新します。
+通常版0.1.3の画面例と図解は [`docs/assets/img/`](docs/assets/img/) にあります。
+
+- `mode-dako.webp`、`mode-gymnastics.webp`、`mode-battle.webp`、`mode-custom.webp` は配布版PrefabをUnityで描画した常設パネルです。許可が両方ONの表示を再現しています。折りたたみの共通部分は [`mode-panel.html`](docs/_includes/mode-panel.html) です。
+- `mode-dako-vr.webp` は同じPrefabでVR用の視野設定欄を表示した例です。実機撮影ではありません。差し替え時はスイッチの状態、Pキーの案内、VR専用設定の有無、版番号、画像寸法を確認します。
+- `permission-pair.svg` は2人の許可の対応、`tunneling-comparison.svg` は視野の模式図です。視野の設定が変わったら、通常版のトンネリング処理とシェーダーに合わせて更新します。
+- `dako-hierarchy.svg` はだこちてモードの階層の抜粋です。`unity-safe-release.webp` はUnity 2022.3.22f1で本体のInspectorに予備地点の例として `Spawn` を指定したものです。更新時はPrefabの親子関係、Inspectorの項目名、設定例を照合します。
 
 ### YouTube動画の掲載案
 

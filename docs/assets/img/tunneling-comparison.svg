@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="636" height="224" viewBox="0 0 636 224" role="img" aria-labelledby="title desc" lang="ja">
+  <title id="title">抱っこ中のトンネリングの見え方</title>
+  <desc id="desc">同じ風景を使った模式図です。「なし」では景色全体が見え、「低」では正面の家を中心に周辺が暗くなります。「高」では明るい範囲がさらに狭くなります。</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#90ccef"/>
+      <stop offset="1" stop-color="#fff1e8"/>
+    </linearGradient>
+    <linearGradient id="grass" x2="0" y2="1">
+      <stop stop-color="#bce8b6"/>
+      <stop offset="1" stop-color="#69c5aa"/>
+    </linearGradient>
+    <!-- 0.1.3 CarryLocomotionTunneling.shader, full fade, 100 units per tangent.
+         Sample smoothstep in reciprocal distance, from 28° to 42° and 20° to 30°. -->
+    <radialGradient id="low" gradientUnits="userSpaceOnUse" cx="100" cy="86" r="90.04">
+      <stop offset=".59052" stop-opacity="0"/>
+      <stop offset=".61574" stop-opacity=".028"/>
+      <stop offset=".64320" stop-opacity=".104"/>
+      <stop offset=".67322" stop-opacity=".216"/>
+      <stop offset=".70619" stop-opacity=".352"/>
+      <stop offset=".74255" stop-opacity=".5"/>
+      <stop offset=".78286" stop-opacity=".648"/>
+      <stop offset=".82780" stop-opacity=".784"/>
+      <stop offset=".87821" stop-opacity=".896"/>
+      <stop offset=".93516" stop-opacity=".972"/>
+      <stop offset="1"/>
+    </radialGradient>
+    <radialGradient id="high" gradientUnits="userSpaceOnUse" cx="100" cy="86" r="57.735">
+      <stop offset=".63041" stop-opacity="0"/>
+      <stop offset=".65461" stop-opacity=".028"/>
+      <stop offset=".68073" stop-opacity=".104"/>
+      <stop offset=".70903" stop-opacity=".216"/>
+      <stop offset=".73978" stop-opacity=".352"/>
+      <stop offset=".77332" stop-opacity=".5"/>
+      <stop offset=".81004" stop-opacity=".648"/>
+      <stop offset=".85043" stop-opacity=".784"/>
+      <stop offset=".89505" stop-opacity=".896"/>
+      <stop offset=".94462" stop-opacity=".972"/>
+      <stop offset="1"/>
+    </radialGradient>
+    <clipPath id="frame"><rect width="200" height="172" rx="16"/></clipPath>
+    <g id="tree">
+      <path d="M-4 0-2-44H3L5 0Z" fill="#a97870"/>
+      <path d="M0-23-13-37M1-28l13-13" fill="none" stroke="#a97870" stroke-width="4"/>
+      <path d="M-13-33c-17 4-24-19-11-25-3-13 11-21 20-17 7-12 28-6 27 9 18 5 13 32-1 32-5 10-28 10-35 1Z" fill="#ef86ad"/>
+      <path d="M-23-43c-15 0-16-19-5-24-1-14 12-19 20-16 11-14 30-5 30 7 18 3 16 26 2 28-7 14-30 7-33 0-3 5-9 6-14 5Z" fill="#ffb7ce"/>
+      <path d="M-27-66q0-14 14-12M-3-80q7-7 16 0" fill="none" stroke="#ffe4e6" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="garden" clip-path="url(#frame)">
+      <path fill="url(#sky)" d="M0 0H200V110H0Z"/>
+      <circle cx="46" cy="35" r="18" fill="#ffefae"/>
+      <path d="M7 52q1-10 12-10c2-19 29-18 30 1q11-4 15 9ZM110 32q2-9 13-8c3-17 25-17 28-3q14-3 17 11Z" fill="#fff" opacity=".9"/>
+      <path d="M0 81Q47 39 102 84Q142 45 200 67V118H0Z" fill="#8fbfce"/>
+      <path d="M0 73Q52 60 112 97Q148 71 200 80V120H0Z" fill="#6fb6a4"/>
+      <path d="M0 103Q85 88 200 99V172H0Z" fill="url(#grass)"/>
+      <path d="M95 108C97 126 29 132 75 172H140C53 136 126 129 105 108Z" fill="#ffe6b9"/>
+      <use href="#tree" transform="translate(155 106) scale(.71)"/>
+      <use href="#tree" transform="translate(41 113) scale(.79)"/>
+      <path d="M76 109V80l24-20 24 20v29Z" fill="#fff7e7"/>
+      <path d="M113 72V58h8v21Z" fill="#bf5475"/>
+      <path d="M71 83 100 58 129 83" fill="none" stroke="#d84074" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+      <path d="M94 109V96a6 6 0 0 1 12 0v13Z" fill="#95506d"/>
+      <circle cx="100" cy="79" r="5" fill="#77bbd6" stroke="#e8aac0" stroke-width="2"/>
+      <path d="M81 91h8v10h-8ZM111 91h8v10h-8Z" fill="#ffcf74" stroke="#dc907d" stroke-width="2"/>
+      <path d="M-3 106H66M136 106H202M4 100v13m16-13v13m16-13v13m16-13v13m92-13v13m16-13v13m16-13v13m16-13v13" fill="none" stroke="#fff9e3" stroke-width="4" stroke-linecap="round"/>
+      <path d="M47 116q2-14 15-12c2-16 23-12 22 0q7-1 8 9ZM110 113q3-11 15-10c7-19 25-12 25 0q12-1 17 13Z" fill="#4ba78d"/>
+      <path d="M18 141h1m39-18h1m81 11h1m34 20h1M33 155h1m86-24h1m-55-25h1m68-5h1" stroke="#ffeb9c" stroke-width="6" stroke-linecap="round"/>
+      <path d="M39 134h1m10 13h1m-39 15h1m144-19h1m-23 11h1m47-28h1M72 110h1m52-2h1" stroke="#fff7fc" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use href="#garden"/>
+  <g transform="translate(218)">
+    <use href="#garden"/>
+    <rect width="200" height="172" rx="16" fill="url(#low)"/>
+  </g>
+  <g transform="translate(436)">
+    <use href="#garden"/>
+    <rect width="200" height="172" rx="16" fill="url(#high)"/>
+  </g>
+  <g font-family="'Hiragino Sans','Yu Gothic Medium','Yu Gothic',Meiryo,sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#67458c">
+    <text x="100" y="209">なし</text>
+    <text x="318" y="209">低</text>
+    <text x="536" y="209">高</text>
+  </g>
+</svg>
