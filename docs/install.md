@@ -14,6 +14,8 @@ toc:
   - [unity-setup, 3. Unityで配置]
   - [ui-setup, 4. 常設パネルの配置]
   - [check, 5. 公開前の確認]
+  - [ai-usage, 生成AIの利用申告]
+  - [safe-release, 解除位置の調整（任意）]
   - [custom, カスタムモード]
   - [package-update, 更新・削除]
 ---
@@ -140,29 +142,48 @@ VCCの **Add Repository** で、配布元が「あらまあ素敵なショップ
 
 <h2 id="check"><span class="step">5</span>公開前に確認する</h2>
 
-### 抱っこを解除した後の位置
-
-Hierarchyで本体を選び、Inspectorの「詳細設定・単位」を開きます。
-
-- **安全解除の地形レイヤー**　床や地形に使っているレイヤーを選びます。
-- **安全解除の予備地点**　安全に立てるスポーン地点のオブジェクトをHierarchyからこの欄にドラッグし、Transformを指定します。
-
-ジャンプで抱っこや固定を解除したときに地形などに埋まっている場合は、記録された安全な位置に戻ります。記録がない場合や、記録された位置が塞がっている場合は、予備地点が空いていればそこへ移動します。
-
-{% include shot.html file="unity-safe-release.webp" w=600 h=292 small=true alt="Inspectorの詳細設定・単位。下の2項目で地形レイヤーと予備地点を設定した例" caption="床がDefaultとEnvironmentにあり、予備地点にSpawnを指定した例です。ご自身のワールドに合わせて設定してください。" %}
-
 ### 表示と動作の確認
 
 - **配置と表示**　パネルが読める位置にあり、変更した設定と案内文が合っているか確認します。独自の文章やプレイヤー名を表示する場合は、必要な文字を含むフォントを用意してください。
 - **動作**　UdonSharpをコンパイルし、VRChat SDKでテストビルドします。使用する端末でパネルを開き、許可を切り替えます。複数人で[抱っこ・モード別の動作・解除]({{ '/play/' | relative_url }})まで確認してください。
 - **クレジット**　同梱効果音を使う場合は、本体の `CreditsUI` を読みやすい位置に置くなど、[第三者素材の通知とクレジット]({{ site.notices_url }})に沿って表示してください。
-- **生成AIの利用申告**　同梱イラストやスクリプトの制作でのAI利用については、[生成AIの利用について]({{ '/ai-usage/' | relative_url }})をご覧ください。
 
 <details>
   <summary>ワールド説明などに記載する効果音のクレジット例</summary>
   <p>効果音：OtoLogic (https://otologic.jp/) / CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)</p>
   <p>音源を改変した場合は、変更内容も表示してください。</p>
 </details>
+
+<h2 id="ai-usage">生成AIの利用申告</h2>
+
+### SDKで申告する
+
+ワールドのアップロード前に、同梱のイラストやスクリプトを含め、実際に使う素材・コードとご自身の制作工程を確認してください。Worlds SDK 3.10.7以降では、Builderタブの「Description」の下にある「AI Usage」で、該当する項目をすべて選択します。
+
+{% include shot.html file="vrchat-sdk-ai-usage.webp" w=561 h=539 small=true alt="VRChat SDKのBuilderタブ。Descriptionの下にあるAI Usage欄で、だこちてワールドのAI Assets、AI Code、Other AIを選択した例。" caption="だこちてワールドの入力例です。画像を選ぶと別タブで拡大できます。" %}
+
+詳細欄「AI Usage Details」は任意です。既存ワールドでは、アップロード前に「Save Changes」で選択内容を保存します。詳しくは[VRChat公式のAI利用開示ガイド（英語）](https://creators.vrchat.com/worlds/ai-usage-disclosure/)をご覧ください。
+
+### このギミックの制作での利用例
+
+「だこちてワールド」で使っている、だこちてギミック【ワールド版】の制作では、次の用途で生成AIを利用しました。
+
+- **画像素材（AI Assets）**　ワールド内の操作パネルに表示する、VRコントローラーのスティック操作などのイラストの作成・編集に使用しました。
+- **コード（AI Code）**　抱っこの動作などを制御するUdonSharpスクリプトの一部の実装・修正に、生成AIの支援を利用しました。
+- **その他（Other AI）**　ギミックの開発時に、テストの作成や動作検証の補助に使用しました。
+
+<h2 id="safe-release"><span id="抱っこを解除した後の位置">解除位置の調整（任意）</span></h2>
+
+安全解除は初期設定のまま使えます。床や地形が `Default`・`Environment` 以外のレイヤーにある場合や、解除時に使える予備地点を用意したい場合は、ワールドに合わせて調整してください。
+
+Hierarchyで本体を選び、Inspectorの「詳細設定・単位」を開きます。どのモードでも調整できます。
+
+- **安全解除の地形レイヤー**　初期設定は `Default` と `Environment` です。床や地形に使っているレイヤーに合わせて選びます。
+- **安全解除の予備地点**　初期設定では空欄です。予備地点を使いたい場合は、安全に立てるスポーン地点などのオブジェクトをHierarchyからこの欄にドラッグします。
+
+ジャンプで抱っこや固定を解除したときに地形などに埋まっている場合は、記録された安全な位置が空いていれば、そこに戻ります。記録がないか、記録された位置が塞がっている場合は、予備地点が設定済みで空いていれば、そこへ移動します。
+
+{% include shot.html file="unity-safe-release.webp" w=600 h=292 small=true alt="Inspectorの詳細設定・単位にある、安全解除の地形レイヤーと予備地点の項目" caption="地形レイヤーをDefaultとEnvironmentにし、任意の予備地点にSpawnを指定した例です。" %}
 
 <h2 id="custom"><span id="カスタムモードを使う場合">カスタムモードの設定</span></h2>
 
