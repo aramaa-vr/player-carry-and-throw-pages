@@ -134,6 +134,8 @@ footer { background: #faf7fa; border-top: 1px solid var(--line); }
 .toc a:hover { color: var(--rose); text-decoration: underline; }
 .prose { min-width: 0; line-height: 1.9; }
 .prose > h2 { margin: 2.8rem 0 1.15rem; padding-bottom: .65rem; border-bottom: 2px solid var(--line); }
+.prose .language-csharp pre { overflow-x: auto; padding: 1rem; margin-bottom: 1.15rem; background: #f6f1f8; border-radius: .5rem; }
+.prose .language-csharp pre code { padding: 0; }
 .prose > h2:first-child { margin-top: 0; }
 .prose > h3 { margin: 1.6rem 0 .6rem; }
 .prose > h2 + h3 { margin-top: 0; }
