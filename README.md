@@ -8,7 +8,8 @@
 | --- | --- |
 | [トップ](docs/index.md) | 遊び方・導入・更新の入口、モード別のリンク、よくある質問 |
 | [遊び方](docs/play.md) | 端末ごとの操作、許可、解除、各モード、VRの視野設定、困ったとき |
-| [ワールドへの導入](docs/install.md) | VCCへの登録、Unityでの配置、動作確認、生成AIの利用申告、任意の調整、更新・削除 |
+| [ワールドへの導入](docs/install.md) | VCCへの登録、Unityでの配置、動作確認、生成AIの利用申告、更新・削除 |
+| [詳細設定・カスタマイズ](docs/customize.md) | モード別の設定（`_includes/custom-modes.md`）、共通の詳細設定（`_includes/custom-details.md`）、解除位置、管理権限・効果音 |
 | [UdonSharpで抱っこ許可を切り替える](docs/udonsharp.md) | 外部連携の実装例、設定の優先順位、戻り値 |
 | [お問い合わせ](docs/contact.md) | Discordの窓口と報告テンプレート |
 | [404](docs/404.md) | URLが変わった場合の案内 |

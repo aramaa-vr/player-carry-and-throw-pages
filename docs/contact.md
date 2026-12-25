@@ -4,7 +4,7 @@ title: "不具合・不明点のお問い合わせ"
 nav_label: "お問い合わせ"
 description: "Discordでの質問・不具合の連絡先、問い合わせチャンネルの場所と報告用テンプレート。"
 lead: "ワールドで遊ぶ方も制作者の方も、Discord「あらまあ素敵なショップ」でご相談いただけます。"
-nav_order: 4
+nav_order: 5
 permalink: /contact/
 icon: chat
 copy: true

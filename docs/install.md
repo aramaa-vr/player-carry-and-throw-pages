@@ -1,6 +1,7 @@
 ---
 layout: manual
 title: "ワールドへの導入"
+nav_label: "導入"
 description: "VCCでの登録・パッケージ追加、Unityでのモード選択と配置、常設UI、動作確認、既存ワールドの更新方法。"
 lead: "VCCでワールドのプロジェクトに本体を追加し、Unityでモードを1つ選んで配置します。"
 nav_order: 3
@@ -15,8 +16,7 @@ toc:
   - [ui-setup, 4. 常設パネルの配置]
   - [check, 5. 公開前の確認]
   - [ai-usage, 生成AIの利用申告]
-  - [safe-release, 解除位置の調整（任意）]
-  - [custom, モード別の設定（任意）]
+  - [custom, 設定を変えたいとき（任意）]
   - [package-update, 更新・削除]
 ---
 
@@ -100,7 +100,7 @@ VCCの **Add Repository** で、配布元が「あらまあ素敵なショップ
 | 離した場所で固定 | [だこちて]({{ '/play/' | relative_url }}#mode-dako) | `DakoUI` |
 | 複数人でつながる | [組体操]({{ '/play/' | relative_url }}#mode-gymnastics) | `GymnasticsUI` |
 | 視線方向へ投げる | [投げ合い]({{ '/play/' | relative_url }}#mode-battle) | `BattleUI` |
-| ワールド内で管理者が設定を変更 | [カスタム](#custom) | `CustomUI` |
+| ワールド内で管理者が設定を変更 | カスタム | `CustomUI` |
 
 1. VCCの **Open Project** からUnityを開き、配置先のシーンを開きます。
 2. 再生を停止し、上部の **Tools → Aramaa → {{ site.title }}** を開きます。
@@ -110,7 +110,7 @@ VCCの **Add Repository** で、配布元が「あらまあ素敵なショップ
 
 **本体は1シーンに1つだけ**です。配置できないときは、編集中のシーンと、非アクティブなものも含めて既存の本体がないかを確認します。
 
-標準のまま使う場合は、そのまま[手順4](#ui-setup)へ進みます。投げや固定、効果音などは、どのモードでも[本体のInspector](#custom)で調整できます。
+標準のまま使う場合は、そのまま[手順4](#ui-setup)へ進みます。投げや固定、効果音を変える場合は、導入後に[詳細設定・カスタマイズ]({{ '/customize/' | relative_url }})をご覧ください。
 
 <details>
   <summary>「TMP Importer」が開いたとき</summary>
@@ -139,6 +139,8 @@ VCCの **Add Repository** で、配布元が「あらまあ素敵なショップ
 </figure>
 
 複数の場所に置くときは、**同じ本体の下で常設パネルのルートだけ**を複製します。本体への参照はそのままにしてください。どのパネルからでも本人の同じ設定を変更できます。`Panel` 単体、本体全体、`Local` 内の呼び出し用パネルは複製しません。
+
+カスタムモードで管理者が設定を操作する場合は、`WorldSettingsUI` と `WorldAuthorityUI` も手の届く場所に置きます。この2つは複製しません。
 
 **ワールドに `EventSystem` が1つあること**も確認して、シーンを保存します。パネルが操作できない場合は、操作用Canvasのレイヤーが `Default` か、`VRCUiShape` と `GraphicRaycaster` があるかも確認してください。
 
@@ -174,50 +176,14 @@ VCCの **Add Repository** で、配布元が「あらまあ素敵なショップ
 - **コード（AI Code）**　抱っこの動作などを制御するUdonSharpスクリプトの一部の実装・修正に、生成AIの支援を利用しました。
 - **その他（Other AI）**　ギミックの開発時に、テストの作成や動作検証の補助に使用しました。
 
-<h2 id="safe-release"><span id="抱っこを解除した後の位置">解除位置の調整（任意）</span></h2>
+<h2 id="custom"><span id="カスタムモードを使う場合">設定を変えたいとき（任意）</span></h2>
 
-安全解除は初期設定のまま使えます。床や地形が `Default`・`Environment` 以外のレイヤーにある場合や、解除時に使える予備地点を用意したい場合は、ワールドに合わせて調整してください。
+標準の設定で使う場合、ここでの作業はありません。
 
-Hierarchyで配置した本体（例：`PlayerCarryAndThrow_Custom`）を選び、Inspectorの「Carry System (Script)」で「詳細設定」を開きます。安全解除の設定は全モードで共通です。
-
-- **安全解除の地形レイヤー**　初期設定は `Default` と `Environment` です。床や地形に使っているレイヤーに合わせて選びます。
-- **安全解除の予備地点**　初期設定では空欄です。予備地点を使いたい場合は、安全に立てるスポーン地点などのオブジェクトをHierarchyからこの欄にドラッグします。
-
-ジャンプで抱っこや固定を解除したときに地形などに埋まっている場合は、記録された安全な位置が空いていれば、そこに戻ります。記録がないか、記録された位置が塞がっている場合は、予備地点が設定済みで空いていれば、そこへ移動します。
-
-{% include shot.html file="unity-safe-release.webp" w=560 h=308 small=true alt="詳細設定を開くと、関係の診断ログの下に安全解除の地形レイヤーと予備地点があります。" caption="地形レイヤーをDefaultとEnvironmentにし、予備地点にSpawnを指定した例です。" %}
-
-<h2 id="custom"><span id="カスタムモードを使う場合">モード別の設定（任意）</span></h2>
-
-1. Hierarchyで配置した本体を選びます。カスタムモードの例では `PlayerCarryAndThrow_Custom` です。
-2. Inspectorの「Carry System (Script)」で **「起動時のモード」** を確認します。「カスタム」の場合は、すぐ下の「カスタムの設定」で抱っこの許可や固定、投げなどを調整します。
-3. シーンを保存し、[パネルの案内と実際の動作](#check)が合っているか確認します。
-
-**「起動時のモード」で変わるのは、ワールドの起動時に使う設定です。** 常設パネルの案内や管理機能は、[手順3](#unity-setup)で配置したPrefabによって決まります。たとえば、だこちてモードの本体で「カスタム」を選んでも、管理用のパネルは追加されません。
-
-{% include shot.html file="unity-mode-settings.webp" w=560 h=368 small=true alt="起動時のモードがカスタムのInspector。カスタムの設定の下に、ほかのモードの設定と詳細設定があります。" caption="投げられる設定の例です。「離した位置と姿勢で固定する」をOFF、「投げを許可する」をONにします。両方がONのときは固定が優先されます。" %}
-
-### ほかのモードを調整するには
-
-**「ほかのモードの設定」** を開くと、起動時のモードを変えずに別のモードを編集できます。変更した内容は、そのモードでワールドを起動したときに反映されます。
-
-### ワールド内で管理者が設定を変更するには
-
-[手順3](#unity-setup)で**カスタムモードのPrefab**を配置します。本体の下にある常設の `CustomUI`、ワールド設定用の `WorldSettingsUI`、管理権限用の `WorldAuthorityUI` を操作しやすい場所に移動します。複製するのは `CustomUI` だけです。
-
-管理権限パネルで選ばれた管理者は、ワールド設定パネルで共有設定を変更できます。
-
-- **だこちて・組体操・投げ合い** のプリセットを選ぶと、Inspectorでそのモードに設定した内容が反映されます。抱っこと投げの効果音も切り替わります。
-- **「カスタム」** を押すと、現在の設定を保ったまま詳細画面が開きます。Inspectorの「カスタムの設定」には戻りません。
-
-<details>
-  <summary>効果音・タッチ操作・管理権限を調整する場合</summary>
-  <p>各モードの「効果音」を開くと、抱っこと投げで個別にオン・オフを選べます。音量は本体の子 <code>CarrySuccessSound</code> と <code>ThrowSuccessSound</code> の <code>AudioSource</code> にある <code>Volume</code> で調整します。</p>
-  <p>各モードの「つかみやすさ」にある「タッチ時の直径追加量（m）」で、タッチ操作のときだけ取っ手の直径を広げられます。0にすると通常と同じ直径になります。</p>
-  <p>カスタム版で管理者の交代をロックしている間も特定の人が管理者になれるようにするには、本体の子 <code>WorldAuthority</code> の <code>Privileged Display Names</code> に表示名を登録します。大文字・小文字や空白も一致させてください。登録しただけでは管理者になりません。</p>
-</details>
-
-試合中の参加者と観戦者で許可を分けたい場合は、[UdonSharpで抱っこ許可を切り替える]({{ '/udonsharp/' | relative_url }})を参照してください。
+- <a id="ほかのモードを調整するには" href="{{ '/customize/' | relative_url }}#modes">モード別の初期値・投げの強さ・効果音</a>
+- <a id="ワールド内で管理者が設定を変更するには" href="{{ '/customize/' | relative_url }}#admin">ワールド内で管理者が設定を変更する方法</a>
+- <span id="safe-release"><a id="抱っこを解除した後の位置" href="{{ '/customize/' | relative_url }}#safe-release">解除位置の調整</a></span>
+- [詳細設定・カスタマイズの一覧]({{ '/customize/' | relative_url }})
 
 <h2 id="package-update">更新・削除するとき</h2>
 

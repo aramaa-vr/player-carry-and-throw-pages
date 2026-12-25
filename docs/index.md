@@ -45,7 +45,7 @@ permalink: /
     </div>
     <div class="custom-line">
       <span>本体は1シーンに1つ。動作を調整したい制作者の方へ</span>
-      <a href="{{ '/install/' | relative_url }}#custom">{% include icon.html name="settings" %}カスタムモードの設定 {% include icon.html name="right" %}</a>
+      <a href="{{ '/customize/' | relative_url }}">{% include icon.html name="settings" %}詳細設定・カスタマイズ {% include icon.html name="right" %}</a>
     </div>
   </section>
   <section class="shortcuts">

@@ -281,12 +281,16 @@ th { background: #f9f4f8; }
   th, td { padding: .5rem .35rem; font-size: .85rem; }
   td:nth-child(2) { min-width: 5rem; }
   td code { white-space: nowrap; }
+  .mode-defaults :is(th, td) { min-width: 0; padding-inline: .16rem; font-size: .78rem; }
+  .mode-defaults :is(th, td):not(:first-child) { white-space: nowrap; }
+  #details ~ table td code { white-space: normal; }
   .contact-guide { display: block; }
   .contact-guide .shot { margin: 1rem auto; width: 76%; }
   .report pre { font-size: .9rem; }
   .toc { padding: .75rem .85rem; gap: .35rem .85rem; }
 }
 @media (max-width: 23rem) {
+  .masthead nav { gap: .15rem; }
   .brand { font-size: .75rem; }
   .add-vcc { padding-inline: .45rem; }
   .start-links a { flex-direction: column; align-items: start; gap: 0; }

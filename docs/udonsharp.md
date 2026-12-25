@@ -65,4 +65,4 @@ public class BattleCarryPermission : UdonSharpBehaviour
 
 旧APIの `TrySetForcedCarryPermission(player, false)` は強制設定を解除します。抱っこを禁止する場合は `TryForceDenyCarryPermission` を使ってください。旧APIで `true` を渡すと強制許可になります。
 
-[ワールドへの導入に戻る]({{ '/install/' | relative_url }}#custom)
+[管理権限と効果音に戻る]({{ '/customize/' | relative_url }}#admin)
