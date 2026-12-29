@@ -37,7 +37,7 @@ toc:
     <details>
       <summary>パネルのどこを確認する？</summary>
       <p>上部のスイッチで「抱っこする」「抱っこされる」を確認します。「準備中」のときは表示が変わるまで待ちましょう。</p>
-      {% include shot.html file="mode-dako-vr.webp" w=1440 h=1216 alt="だこちてモードのVR用常設パネル。左が「抱っこする」、右が「抱っこされる」。下部にトンネリングの設定" caption="画像は旧版0.1.3です。0.1.4ではVRの長押しは標準で0.5秒です。Desktop・非VRのモバイルでは下部の視野設定は表示されません。" %}
+      {% include shot.html file="mode-dako-vr.webp" w=1440 h=1216 alt="だこちてモードのVR用常設パネル。左が「抱っこする」、右が「抱っこされる」。下部にトンネリングの設定" caption="VR用の常設パネルです。Desktop・非VRのモバイルでは下部の視野設定は表示されません。" %}
     </details>
   </section>
   <section id="2-抱っこする">
