@@ -35,7 +35,7 @@ toc:
   <a href="#package-update">旧版から更新したい<span>更新の手順 {% include icon.html name="right" %}</span></a>
 </nav>
 
-<p class="hint">この説明は {{ site.manual_version }} 向けです。{% if site.manual_version == "0.1.3" %}ただし、解除位置とモード別の設定は開発版（0.1.4-alpha.2）のInspectorで説明しています。{% endif %}画像内の版番号は撮影時の例です。スクリーンショットを選ぶと別タブで拡大できます。</p>
+<p class="hint">この説明は {{ site.manual_version }} 向けです。画像内の版番号は撮影時の例です。スクリーンショットを選ぶと別タブで拡大できます。</p>
 
 <h2 id="vcc"><span class="step">1</span><span id="vccでパッケージを追加する">VCCに配布元を登録する</span></h2>
 
@@ -105,6 +105,8 @@ VCCの **Add Repository** で、配布元が「あらまあ素敵なショップ
 1. VCCの **Open Project** からUnityを開き、配置先のシーンを開きます。
 2. 再生を停止し、上部の **Tools → Aramaa → {{ site.title }}** を開きます。
 3. 選んだモードの **「〜モードをワールドに配置」** を押してください。配置した本体が選択されます。
+
+同じメニューの「説明書をWebで開く」から、この説明書を開けます。配置後は本体のInspectorの「説明書」から[詳細設定・カスタマイズ]({{ '/customize/' | relative_url }})を開けます。
 
 {% include shot.html file="unity-placement-menu.webp" w=974 h=142 alt="UnityのToolsメニューにある、だこちて・投げ合い・組体操・カスタムの配置項目" %}
 
@@ -188,6 +190,8 @@ VCCの **Add Repository** で、配布元が「あらまあ素敵なショップ
 <h2 id="package-update">更新・削除するとき</h2>
 
 ### VCCで導入した本体を更新する
+
+0.1.3から更新すると、DesktopのPキーの長押しは0.5秒になります。VRの長押し時間は、本体のInspectorで「詳細設定」→「VRの長押し時間（秒）」を確認してください。新規配置時の初期値は0.5秒です。
 
 1. プロジェクトをバックアップし、配置位置、Inspectorで変更した設定、外部スクリプトからの参照を控えます。
 2. VCCの **Projects → Manage Project → Manage Packages** で「{{ site.title }}」の **Installed Version** を確認します。すでに **{{ site.manual_version }}** なら今回の更新は不要です。

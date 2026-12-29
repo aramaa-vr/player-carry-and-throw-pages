@@ -17,10 +17,10 @@ toc:
 
 <h2 id="start">設定を変更する前に</h2>
 
-初めて配置する方は、[ワールドへの導入]({{ '/install/' | relative_url }})から始めてください。表の初期値は新しく配置したPrefabの値です。項目名と画面例は **0.1.4-alpha.2** に合わせています。
+初めて配置する方は、[ワールドへの導入]({{ '/install/' | relative_url }})から始めてください。表の初期値は **{{ site.manual_version }}** のPrefabを新しく配置したときの値です。
 
 <details id="inspector-013">
-  <summary>通常版0.1.3をお使いの方へ（設定の場所と項目名）</summary>
+  <summary>旧版0.1.3をお使いの方へ（設定の場所と項目名）</summary>
   <p>本体のInspectorで「Carry System (Script)」を開き、「主要設定」の「起動時のモード」を確認します。</p>
   <ul>
     <li><strong>カスタム</strong>を選んでいる場合は、「起動時のモード」の下に並ぶ初期値を編集します。</li>
@@ -46,7 +46,7 @@ toc:
 
 安全解除は初期設定のまま使えます。床や地形が `Default`・`Environment` 以外のレイヤーにある場合や、解除時に使える予備地点を用意したい場合は、ワールドに合わせて調整してください。
 
-Hierarchyで配置した本体（例：`PlayerCarryAndThrow_Custom`）を選び、Inspectorの「Carry System (Script)」で「詳細設定」（通常版0.1.3では「詳細設定・単位」）を開きます。安全解除の設定は全モードで共通です。
+Hierarchyで配置した本体（例：`PlayerCarryAndThrow_Custom`）を選び、Inspectorの「Carry System (Script)」で「詳細設定」を開きます。安全解除の設定は全モードで共通です。
 
 - **安全解除の地形レイヤー**　初期設定は `Default` と `Environment` です。床や地形に使っているレイヤーに合わせて選びます。
 - **安全解除の予備地点**　初期設定では空欄です。予備地点を使いたい場合は、安全に立てるスポーン地点などのオブジェクトをHierarchyからこの欄にドラッグします。

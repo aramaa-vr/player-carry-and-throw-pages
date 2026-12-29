@@ -5,7 +5,7 @@ baseurl: "/player-carry-and-throw-pages"
 lang: "ja-JP"
 permalink: pretty
 
-manual_version: "0.1.3"
+manual_version: "0.1.4"
 vcc_url: "https://aramaa-vr.github.io/vpm-repos/redirect.html"
 listing_url: "https://aramaa-vr.github.io/vpm-repos/vpm.json"
 license_url: "https://github.com/aramaa-vr/player-carry-and-throw/blob/master/LICENSE.md"
