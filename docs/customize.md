@@ -11,6 +11,7 @@ toc:
   - [start, 設定を変更する前に]
   - [modes, モード別の設定]
   - [details, 詳細設定（全モード共通）]
+  - [quick-menu, クイックメニューの設定]
   - [safe-release, 解除位置の調整]
   - [admin, 管理権限と効果音]
 ---

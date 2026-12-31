@@ -51,6 +51,8 @@ permalink: /
   <section class="shortcuts">
     <h2>よくある質問</h2>
     <div class="questions">
+      <a href="{{ '/play/' | relative_url }}#quick-menu">クイックメニューで許可を変えるには？ {% include icon.html name="right" %}</a>
+      <a href="{{ '/customize/' | relative_url }}#quick-menu">クイックメニューの表示をOFFにするには？ {% include icon.html name="right" %}</a>
       <a href="{{ '/play/' | relative_url }}#release">抱っこや固定を解除するには？ {% include icon.html name="right" %}</a>
       <a href="{{ '/install/' | relative_url }}#missing-package">VCCにパッケージが出てこない {% include icon.html name="right" %}</a>
       <a href="{{ '/play/' | relative_url }}#cannot-grab">相手をつかめないときは？ {% include icon.html name="right" %}</a>
