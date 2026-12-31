@@ -175,6 +175,8 @@ details .shot { margin: .9rem auto 0; }
 .how p { margin-top: .5rem; }
 .how > section > img { width: 7.5rem; flex: none; }
 .how > .permissions { display: block; }
+.permission-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 1rem 0; text-align: center; }
+.permission-pair img { width: 100%; max-width: 26rem; margin: .4rem auto 0; border-radius: .65rem; }
 .permissions details { margin-bottom: 0; }
 .how > section > div { min-width: 0; }
 .pairs { display: grid; grid-template-columns: auto 1fr; align-items: baseline; margin-top: .65rem; gap: .6rem 1rem; }

@@ -32,10 +32,18 @@ toc:
   </section>
   <section class="permissions">
     <h3><span class="step">2</span>ふたりの許可を確認する</h3>
-    <figure class="guide-diagram">
-      <img src="{{ '/assets/img/permission-pair.svg' | relative_url }}" width="380" height="204" alt="あなたが相手を抱っこする場合、あなたは「抱っこする」、相手は「抱っこされる」をそれぞれ自分のパネルでONにします。すでにONなら操作は不要です。">
-    </figure>
-    <p>自分の<strong>「抱っこする」</strong>と相手の<strong>「抱っこされる」</strong>がONなら準備完了です。抱っこするだけなら、自分の「抱っこされる」はOFFのままで大丈夫です。</p>
+    <p>あなたが相手を抱っこするときは、それぞれ自分のパネルで次のボタンを確認します。</p>
+    <div class="permission-pair">
+      <div>
+        <strong>あなたのパネル（左のボタン）</strong>
+        <img src="{{ '/assets/img/allow-carry.webp' | relative_url }}" width="948" height="224" alt="手のイラストの「抱っこする」がON">
+      </div>
+      <div>
+        <strong>相手のパネル（右のボタン）</strong>
+        <img src="{{ '/assets/img/allow-held.webp' | relative_url }}" width="948" height="224" alt="両手を広げたイラストの「抱っこされる」がON">
+      </div>
+    </div>
+    <p>あなたは「抱っこする」を、相手は「抱っこされる」を<strong>ON</strong>にすれば準備完了です。あなたの「抱っこされる」はOFFのままで大丈夫です。</p>
     <details>
       <summary>パネルのどこを確認する？</summary>
       <p>上部のスイッチで「抱っこする」「抱っこされる」を確認します。「準備中」のときは表示が変わるまで待ちましょう。</p>
@@ -67,8 +75,19 @@ toc:
 
 対応ワールドでは、VRChatのクイックメニューの上に個人設定が表示されます。常設パネルや長押しで開くパネルと同じ設定を変更できます。
 
-- **Desktop（Windows）**　<kbd>Esc</kbd> キーで開き、「抱っこする」または「抱っこされる」をクリックします。開いていたPキーのパネルは一時的に隠れ、クイックメニューを閉じると戻ります。
-- **PCVR（Windows）**　左右どちらかの手で開き、変更したい項目を選びます。[トンネリングの強さ](#tunneling)も選べます。パネルの位置と大きさはアバターの視点の高さに合わせて変わります。
+### Desktop（Windows）
+
+<kbd>Esc</kbd> キーで開き、「抱っこする」または「抱っこされる」をクリックします。開いていたPキーのパネルは一時的に隠れ、クイックメニューを閉じると戻ります。
+
+{% include shot.html file="quick-desktop.webp" w=1920 h=452 alt="Desktopの個人設定。左の「抱っこする」がON、右の「抱っこされる」がOFF" caption="Desktopの表示例。「抱っこする」だけをONにした状態です。" %}
+
+### PCVR（Windows）
+
+左右どちらかの手で開き、変更したい項目を選びます。右端の「切り替え」で[トンネリングの強さ](#tunneling)も選べます。パネルの位置と大きさはアバターの視点の高さに合わせて変わります。
+
+{% include shot.html file="quick-pcvr.webp" w=2860 h=452 alt="PCVRの個人設定。左から「抱っこする」がON、「抱っこされる」がOFF、トンネリングが「なし」" caption="PCVRの表示例。画像をタップまたはクリックすると拡大できます。" %}
+
+### ボタンが押せない・表示されないとき
 
 「準備中」の間は少し待ってください。「抱っこされる」が[変更不可](#locked)でも、「抱っこする」は切り替えられます。
 
